@@ -21976,6 +21976,8 @@ ENDIF
 
 .tiwe
 
+ LDA #96                \ Set the approach distance explicitly: A holds 219
+                        \ after the protection check above, not 96
  STA INWK+7             \ Set z_hi, the high byte of the ship's z-coordinate,
                         \ to 96, which is the distance at which the rotating
                         \ ship starts out before coming towards us
