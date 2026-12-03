@@ -25016,6 +25016,11 @@ ENDMACRO
  ORA XX1+31             \ have now drawn something on-screen for this ship
  STA XX1+31
 
+ LDA #X                \ Docked dots use the fixed title-screen centre
+ STA K3
+ LDA #Y
+ STA K4
+
  LDX #FG_SHPPT          \ Port: record the dot for the renderer (K3, K4, TYPE)
  JSR GCALL              \ (every LL9 records: H_LL42)
 

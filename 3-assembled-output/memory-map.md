@@ -29,7 +29,7 @@
 | bank 4 (flight) | `&B300-&BBA1` | the blueprint set (`D.MOx`), its normals and `FC_NORMTAB` (the image holds the main RAM part's image here) | 2210 | 0 |
 | bank 4 (flight) | `&BBA2-&BBFF` | the hot pass's container at bank 4's top (`hot4`: every blueprint file carries its bytes, as a set's load writes the slot's whole pages) | 94 | 0 |
 | bank 4 (flight) | `&BC00-&BFFF` | the quarter squares `QSL`, `QSH` (made by the loader) | 1024 | 0 |
-| bank 4 (docked) | `&8000-&AE0F` | `S%` and the hot pass | 8774 | 3018 |
+| bank 4 (docked) | `&8000-&AE0F` | `S%` and the hot pass | 8782 | 3010 |
 | bank 4 (docked) | `&AE10-&B2FF` | the main RAM part's image | 1264 | 0 |
 | bank 4 (docked) | `&B300-&BBA1` | the docked code's blueprints, their normals and `FC_NORMTAB` | 2144 | 66 |
 | bank 4 (docked) | `&BBA2-&BBFF` | (free) | 0 | 94 |
@@ -58,4 +58,4 @@
 | bank 6 | `&BC71-&BFBF` | `FCSLOT`: the face lists of the set loaded | 847 | 0 |
 | bank 6 | `&BFC0-&BFFF` | `FJT`, the dispatcher; in the last 12 bytes the hangar's background's jumps into the bank (`FHV%`) | 58 | 6 |
 
-Free, by place: main RAM 4, main RAM (flight) 0, main RAM (docked) 1047, bank 4 (flight) 0, bank 4 (docked) 3178, bank 7 (flight) 35, bank 7 (docked) 4968, bank 5 203, bank 6 47.
+Free, by place: main RAM 4, main RAM (flight) 0, main RAM (docked) 1047, bank 4 (flight) 0, bank 4 (docked) 3170, bank 7 (flight) 35, bank 7 (docked) 4968, bank 5 203, bank 6 47.

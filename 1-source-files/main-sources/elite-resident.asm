@@ -75,10 +75,6 @@
  LDA &F4                \ Note the caller's bank
  STA pbank
 
- LDA #&FF               \ Tell the frame layer that the screen buffers have
- STA GSTASH             \ been used (the staging area and DFS's workspace are
-                        \ in buffer 0), so that its next frame blanks both
-
  JSR dfsin              \ Put DFS's workspace back at &1000-&10FF, where the
                         \ renderer's second screen buffer may have drawn over
                         \ it since the last disc command (dfsin, below)
@@ -277,6 +273,10 @@
 \ ******************************************************************************
 
 .dfsin
+
+ LDA #&FF               \ Tell the frame layer that the screen buffers have
+ STA GSTASH             \ been used (the staging area and DFS's workspace are
+                        \ in buffer 0), so that its next frame blanks both
 
  JSR rdin               \ Stop the rupture's clock switches while the disc is in
                         \ use (DFS's NMIs could fall inside one: rdin)

@@ -1,4 +1,4 @@
-hot &8000-&AE0F: 111 units, 8777 bytes, 3015 free
+hot &8000-&AE0F: 111 units, 8785 bytes, 3007 free
   &8000    22 S%
   &8016    17 INBAY
   &8027    15 DEEOR
@@ -87,29 +87,29 @@ hot &8000-&AE0F: 111 units, 8777 bytes, 3015 free
   &969F   162 TIDY
   &9741    45 TIS2
   &976E    70 TIS3..DVIDT
-  &97B4    66 SHPPT
-  &97F6    55 LL5
-  &982D    35 LL28
-  &9850    32 LL38
-  &9870    87 LL51
-  &98C7     4 SHCOL
-  &98CB     6 RECM
-  &98D1    13 DRAWQ
-  &98DE    14 LL9B
-  &98EC    17 LL9F
-  &98FD    11 LL42F
-  &9908    68 H_LL42..H_EE31
-  &994C    79 S_SHIP
-  &999B    18 SPLV
-  &99AD   136 SHAND
-  &9A35   315 L_REC
-  &9B70  1199 LL9 (Part 1 of 12)..LL9 (Part 9 of 12)
-  &A01F     1 LL9 (Part 9 of 12), drawing..LL9 (Part 10 of 12)
-  &A020   294 LL145 (Part 1 of 4)..LL145 (Part 4 of 4)
-  &A146     2 LL9 (Part 11 of 12)..LL9 (Part 12 of 12)
-  &A148   122 LL9 (Part 12 of 12), drawing..LL118
-  &A1C2   107 LL120..LL123
-  &A22D    28 LL129
+  &97B4    74 SHPPT
+  &97FE    55 LL5
+  &9835    35 LL28
+  &9858    32 LL38
+  &9878    87 LL51
+  &98CF     4 SHCOL
+  &98D3     6 RECM
+  &98D9    13 DRAWQ
+  &98E6    14 LL9B
+  &98F4    17 LL9F
+  &9905    11 LL42F
+  &9910    68 H_LL42..H_EE31
+  &9954    79 S_SHIP
+  &99A3    18 SPLV
+  &99B5   136 SHAND
+  &9A3D   315 L_REC
+  &9B78  1199 LL9 (Part 1 of 12)..LL9 (Part 9 of 12)
+  &A027     1 LL9 (Part 9 of 12), drawing..LL9 (Part 10 of 12)
+  &A028   294 LL145 (Part 1 of 4)..LL145 (Part 4 of 4)
+  &A14E     2 LL9 (Part 11 of 12)..LL9 (Part 12 of 12)
+  &A150   122 LL9 (Part 12 of 12), drawing..LL118
+  &A1CA   107 LL120..LL123
+  &A235    28 LL129
 hotm &7997-&7DFF: 0 units, 0 bytes, 1129 free
 hotx &7E00-&7E5F: 0 units, 0 bytes, 96 free
 hot4 &BC00-&BBFF: 0 units, 0 bytes, 0 free

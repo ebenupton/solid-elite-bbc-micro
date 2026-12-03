@@ -60,7 +60,22 @@ def check(name, b4, b6):
         f, d = w6(FCSLOT + 2 * t), w6(DETTAB + 2 * t)
         if [b6(f + i) for i in range(len(m["faces"]))] != m["faces"]:
             fail("type %d's face list differs" % t)
-        if [b6(d + i) for i in range(len(m["details"]))] != m["details"]:
+        expected_details = list(m["details"])
+        if name == "the docked code" and t == 19:
+            # Derive the title Krait's line limit from its actual blueprint,
+            # independently of the generated table's flight reference.
+            blueprint = w4(BPSLOT + 2 * (t - 1))
+            pos = 2
+            assert expected_details[0] == 0  # no fins
+            for _ in range(expected_details[1]):
+                count = expected_details[pos + 3]
+                offsets = expected_details[pos + 4:pos + 4 + count]
+                if offsets in ([12, 20], [16, 24]):
+                    limits = [b4(blueprint + 20 + 6 * (v // 4) + 3) & 31
+                              for v in offsets]
+                    expected_details[pos] = min(expected_details[pos], *limits)
+                pos += 4 + count
+        if [b6(d + i) for i in range(len(expected_details))] != expected_details:
             fail("type %d's detail list differs" % t)
     return types
 

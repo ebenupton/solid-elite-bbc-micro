@@ -1286,7 +1286,22 @@ def emit_setdata(ships):
                 L.append(' EQUW FC_SNONE_%s                \\ type %d: in no set' % (tag, t))
     for t, s in ships:
         L.append('IF ST%d' % t)
-        L += type_lists(t, s)[0]
+        if t == 19:
+            # The docked Krait's antenna vertices expire at distance 28,
+            # whereas the flight blueprint keeps them through distance 30.
+            # Never draw a detail with endpoints the projector has skipped.
+            from copy import deepcopy
+            docked = deepcopy(s)
+            for detail in docked['dets']:
+                if set(detail['verts']) in ({3, 5}, {4, 6}):
+                    detail['vis'] = min(detail['vis'], 28)
+            L.append('IF SETN = 16')
+            L += type_lists(t, docked)[0]
+            L.append('ELSE')
+            L += type_lists(t, s)[0]
+            L.append('ENDIF')
+        else:
+            L += type_lists(t, s)[0]
         L.append('ENDIF')
     L.append('.FC_SNONE_F                    \\ a type this set does not have: no faces, fins or details')
     L.append('.FC_SNONE_D')

@@ -643,6 +643,26 @@ IF ST18
 ENDIF
 IF ST19
 \ Krait (type 19): hues red + purple
+IF SETN = 16
+.FC_S19_F
+ EQUB 3 + 16 * 0, 12, 0, 4    \ face 0: red
+ EQUB 3 + 16 * 5, 12, 8, 0    \ face 1: purple
+ EQUB 3 + 16 * 5, 8, 16, 0    \ face 2: purple
+ EQUB 3 + 16 * 0, 0, 16, 4    \ face 3: red
+ EQUB 3 + 16 * 5, 12, 4, 8    \ face 4: purple
+ EQUB 3 + 16 * 5, 4, 16, 8    \ face 5: purple
+.FC_S19_D
+ EQUB 0                       \ fins
+ EQUB 8                       \ details
+ EQUB 28, &01, &83, 2, 12, 20    \ line [3, 5], unlit 10
+ EQUB 28, &23, &83, 2, 16, 24    \ line [4, 6], unlit 10
+ EQUB 9, &00, &82, 2, 28, 40    \ line [7, 10], unlit 14
+ EQUB 6, &00, &82, 2, 32, 40    \ line [8, 10], unlit 14
+ EQUB 9, &33, &82, 2, 28, 36    \ line [7, 9], unlit 14
+ EQUB 6, &33, &82, 2, 32, 36    \ line [8, 9], unlit 14
+ EQUB 7, &44, &00, 3, 48, 52, 44    \ poly [12, 13, 11], red
+ EQUB 7, &55, &00, 3, 64, 60, 56    \ poly [16, 15, 14], red
+ELSE
 .FC_S19_F
  EQUB 3 + 16 * 0, 12, 0, 4    \ face 0: red
  EQUB 3 + 16 * 5, 12, 8, 0    \ face 1: purple
@@ -661,6 +681,7 @@ IF ST19
  EQUB 6, &33, &82, 2, 32, 36    \ line [8, 9], unlit 14
  EQUB 7, &44, &00, 3, 48, 52, 44    \ poly [12, 13, 11], red
  EQUB 7, &55, &00, 3, 64, 60, 56    \ poly [16, 15, 14], red
+ENDIF
 ENDIF
 IF ST20
 \ Adder (type 20): hues gold + blue
