@@ -738,8 +738,14 @@ RPN = 4
                         \ second disc, through the painter in bank 7)
 .ff_lin                 \ (F_HANGAR points this call at f_hback for its frame)
  JSR f_lines            \ enemy lasers
- JSR f_ships            \ filled ships, far to near
+ LDA F_NSHIP            \ filled ships, far to near (Port, the BBC Master
+ BEQ P%+5               \ port's F5: each of these three calls is skipped when
+ JSR f_ships            \ it has nothing to do, as in most frames; nothing
+ LDA F_NDOT             \ reads what it would leave)
+ BEQ P%+5
  JSR f_dots             \ particles, distant ships
+ LDA GLASV
+ BEQ P%+5
  JSR f_lasers           \ our laser beams
  JSR f_flt              \ the lens flare (gfx-flare.asm), then the text on top
  JSR f_sight2           \ and the sights
