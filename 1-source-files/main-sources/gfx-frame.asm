@@ -2265,6 +2265,12 @@ FC_PLLE = &5F : FC_PLLO = &AF
 .fd28
  RTS
 
+\       Area: bank 7 gap
+
+\ (f_dforget is in the bank's free bytes before the disc part's tables,
+\ DISC7%: it runs only when a buffer is blanked, and its bytes in the
+\ renderer's window went to PC_ROWS' one pass over the thresholds)
+
 \ f_dforget: buffer X (blanked) holds no disc: the layer's rows, its colour,
 \ its boundaries and the second disc forgotten here, and in the painter at
 \ its next frame on it (f_dpr)
@@ -2283,6 +2289,8 @@ FC_PLLE = &5F : FC_PLLO = &AF
  ORA f_bbit,X
  STA f_dpr
  RTS
+
+\       Area: bank 7
 
 .f_sec   EQUB 0         \ the second disc
 .f_nt    EQUB 0         \ the layer's rows this frame (none: 255, 0)

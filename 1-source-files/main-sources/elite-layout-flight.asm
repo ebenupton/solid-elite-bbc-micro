@@ -175,6 +175,16 @@ IF _CIRCLES             \ the circle engine's variables (elite-map.asm): the
 
  PRINT "Flight overlays: ", ~OVL%, "-", ~OVL_END%-1, " (1: ", OVL1_END%-OVL%, " bytes, 2: ", OVL2_END%-OVL%, ")"
 
+                        \ Port: the renderer's code in the bank's free bytes
+                        \ before the disc part's tables (gfx-frame.asm's bank 7
+                        \ gap pass: f_dforget)
+
+.GAP7%
+
+ INCLUDE "3-assembled-output/gfx-frame-bank7gap.asm"
+
+.GAP7_END%
+
  ASSERT P% <= DISC7%    \ The flight code's bank 7's free bytes, before the
  SKIP DISC7% - P%       \ disc part and the renderer's window, at fixed places
 
