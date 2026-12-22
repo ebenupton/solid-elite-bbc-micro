@@ -336,12 +336,9 @@ ENDMACRO
  LDA pcn
  ROR A
  STA pv_cn
- LDX #0                 \ (d = 0: d^2 = 0, A9 = 0)
+ LDX #0                 \ (d = 0: d^2 = 0; A9 = 0 below, at pcq's skip)
  STX pm_p+2
  STX pm_p+3
- STX pc_a9
- STX pc_a9+1
- STX pc_a9+2
  STX pv_hx+1            \ (the 16-bit operands made of a byte: the unit axis'
  STX pv_hy+1            \ x and y, and r; in main RAM, which no image sets)
  STX pv_r+1
@@ -478,6 +475,10 @@ ENDMACRO
  STA pv_rc
  LDA pv_r2+1
  STA pv_rc+1
+ LDA #0                 \ (A9 = 0: pcq writes all three bytes otherwise; the
+ STA pc_a9              \ BBC Master port's C10)
+ STA pc_a9+1
+ STA pc_a9+2
  JMP pcnm
 .pcq
  LDA pv_hx

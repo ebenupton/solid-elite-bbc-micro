@@ -3380,7 +3380,7 @@ ENDIF
 
  LDA TYPE               \ Did we just hit the space station? If so, jump to
  CMP #SST               \ MA14+2 to make the station hostile, skipping the
- BEQ MA14+2             \ following as we can't destroy a space station
+ BEQ ma14s              \ following as we can't destroy a space station
 
  CMP #CON               \ If the ship we hit is not a Constrictor, jump to BURN
  BNE BURN               \ to skip the following
@@ -3441,6 +3441,14 @@ ENDIF
 
  STA INWK+35            \ Store the hit ship's updated energy in ship byte #35
 
+ LDY #35                \ Port: and in byte #35 in INF (so the ship's data in
+ STA (INF),Y            \ K% gets updated), which MA15 did for every ship: part
+                        \ 6 has copied INWK back, and only this path changes
+                        \ byte #35 after it (the BBC Master port's G14)
+
+.ma14s                  \ Port: the space station joins here (the original's
+                        \ MA14+2)
+
  LDA TYPE               \ Call ANGRY to make the target ship or station hostile,
  JSR ANGRY              \ and if this is a ship, wake up its AI and give it a
                         \ kick of speed
@@ -3479,9 +3487,9 @@ ENDIF
 
 .MA15
 
- LDY #35                \ Fetch the ship's energy from byte #35 and copy it to
- LDA INWK+35            \ byte #35 in INF (so the ship's data in K% gets
- STA (INF),Y            \ updated)
+ LDY #35                \ Port: Y = 35, as the original's copy of the ship's
+                        \ energy into byte #35 in INF left it (the copy is at
+                        \ MA14, where the energy changes)
 
  LDA NEWB               \ If bit 7 of the ship's NEWB flags is set, which means
  BMI KS1S               \ the ship has docked or been scooped, jump to KS1S to
