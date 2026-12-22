@@ -6748,7 +6748,7 @@ sd_bt = K+3             \ The sign of -beta (K is not touched by LL28,
  EOR #0                 \ (patched: BET2+1) Give A the flipped sign of beta
 
  AND #%01111111         \ Set A = |A| * BET1 / 256, the magnitude of the
- BEQ stl_j3             \ original's Q = -beta * y_hi / 256 (0 if |A| = 0),
+ BEQ stl_q0             \ original's Q = -beta * y_hi / 256 (0 if |A| = 0),
  TAX                    \ as MULTS-2 does, from the quarter squares: only the
                         \ product's high byte is needed
 .stl_c3
@@ -6762,6 +6762,11 @@ sd_bt = K+3             \ The sign of -beta (K is not touched by LL28,
  CMP QSL-256,X          \ (patched: QSL - BET1)
  LDA QSH,X              \ (patched: QSH + BET1)
  SBC QSH-256,X          \ (patched: QSH - BET1)
+
+ BEQ stl_q0             \ Port: if |Q| = 0 (|y_hi| * BET1 < 256, as for most
+                        \ particles at a gentle pitch), the square is 0 and x
+                        \ is as it was: jump to stl_q0, which stores it as the
+                        \ addition below would (the BBC Master port's S2)
 
 .stl_j3
 
@@ -6792,6 +6797,25 @@ sd_bt = K+3             \ The sign of -beta (K is not touched by LL28,
  ADC sd_t1
 
  JMP stl_a3
+
+.stl_q0
+
+                        \ Port: the pitch step with |Q| = 0: (A X) = (0 0) +
+                        \ (sd_w+1 sd_w), as ADD and MU8 give it: x itself,
+                        \ but for x = -0 (sd_w+1 = %10000000, sd_w = 0), which
+                        \ MU8's subtraction the other way round makes +0
+
+ LDA sd_w               \ Store the low byte in x_lo
+ STA SXL,Y
+
+ BNE stl_px             \ If x is not -0, the high byte stays as it is
+ LDA sd_w+1
+ CMP #%10000000
+ BNE stl_px
+
+ ASL A                  \ x = -0: the high byte is 0 (A = 0)
+ STA sd_w+1
+ BEQ stl_px             \ (always)
 
 .stl_s3
 
@@ -7081,8 +7105,7 @@ sd_bt = K+3             \ The sign of -beta (K is not touched by LL28,
 
 .stl_kz3
 
- LDA #0
- JMP stl_j3
+ JMP stl_q0             \ (Q = 0)
 
 .stl_pata
 

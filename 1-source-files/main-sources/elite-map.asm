@@ -106,11 +106,13 @@
                         \ after the dispatcher: gfx-hangar.asm)
 
  BPSLOT% = &B300        \ The blueprint set in each home bank, to BPSLOT_END%
- BPSLOT_END% = &BBA2    \ without their edge lists (the EDGE macro), then its
+ BPSLOT_END% = &BB42    \ without their edge lists (the EDGE macro), then its
                         \ ships' unit normals for the lighting, and their table
                         \ FC_NORMTAB at NORMTAB, at the slot's end (gfx-setdata.asm,
                         \ elite-shipset.asm): the largest set fits (the ship
-                        \ files and the docked code's layout check it)
+                        \ files and the docked code's layout check it), with
+                        \ 10 bytes to spare (set 2); the rest of the page is
+                        \ the hot pass's container at bank 4's top (hot4)
 
  NORMTAB = BPSLOT_END% - 2 * 33   \ FC_NORMTAB, by ship type 0 to 32
 
@@ -404,7 +406,7 @@
                         \ resident block A, before the glue, and 62 after the
                         \ high resident block, to VEC, in main RAM, and the
                         \ record one PF_HOOK call makes, after the glue (the
-                        \ main pass); the 94 bytes after the blueprint slot,
+                        \ main pass); the 190 bytes after the blueprint slot,
                         \ to the quarter squares, at PFVS%, are the hot pass's
                         \ container at bank 4's top
  ASSERT PFVA% + 57 = GLUE%

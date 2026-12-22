@@ -26,13 +26,13 @@
 | main RAM | `&7FFE-&7FFF` | `VEC` | 2 | 0 |
 | bank 4 (flight) | `&8000-&A8A3` | `S%` and the hot pass | 10404 | 0 |
 | bank 4 (flight) | `&A8A4-&B2FF` | the planet's surface (bank 4 passes: `PF_HOOK`, `pc_circ`) | 2652 | 0 |
-| bank 4 (flight) | `&B300-&BBA1` | the blueprint set (`D.MOx`), its normals and `FC_NORMTAB` (the image holds the main RAM part's image here) | 2210 | 0 |
-| bank 4 (flight) | `&BBA2-&BBFF` | the hot pass's container at bank 4's top (`hot4`: every blueprint file carries its bytes, as a set's load writes the slot's whole pages) | 58 | 36 |
+| bank 4 (flight) | `&B300-&BB41` | the blueprint set (`D.MOx`), its normals and `FC_NORMTAB` (the image holds the main RAM part's image here) | 2114 | 0 |
+| bank 4 (flight) | `&BB42-&BBFF` | the hot pass's container at bank 4's top (`hot4`: every blueprint file carries its bytes, as a set's load writes the slot's whole pages) | 76 | 114 |
 | bank 4 (flight) | `&BC00-&BFFF` | the quarter squares `QSL`, `QSH` (made by the loader) | 1024 | 0 |
 | bank 4 (docked) | `&8000-&AE0F` | `S%` and the hot pass | 8774 | 3018 |
 | bank 4 (docked) | `&AE10-&B2FF` | the main RAM part's image | 1264 | 0 |
-| bank 4 (docked) | `&B300-&BBA1` | the docked code's blueprints, their normals and `FC_NORMTAB` | 2144 | 66 |
-| bank 4 (docked) | `&BBA2-&BBFF` | (free) | 0 | 94 |
+| bank 4 (docked) | `&B300-&BB41` | the docked code's blueprints, their normals and `FC_NORMTAB` | 2048 | 66 |
+| bank 4 (docked) | `&BB42-&BBFF` | (free) | 0 | 190 |
 | bank 4 (docked) | `&BC00-&BFFF` | the quarter squares `QSL`, `QSH` (made by the loader) | 1024 | 0 |
 | bank 7 (flight) | `&8000-&89A8` | the cold pass, `QQ18` | 2473 | 0 |
 | bank 7 (flight) | `&89A9-&8DFF` | the overlay region (`D.OV1` 1071 bytes, `D.OV2` 793), then the bank's free bytes, before the disc part's tables at their fixed place (`DISC7%`) | 1071 | 40 |
@@ -58,4 +58,4 @@
 | bank 6 | `&BC71-&BFBF` | `FCSLOT`: the face lists of the set loaded | 847 | 0 |
 | bank 6 | `&BFC0-&BFFF` | `FJT`, the dispatcher; in the last 12 bytes the hangar's background's jumps into the bank (`FHV%`) | 58 | 6 |
 
-Free, by place: main RAM 4, main RAM (flight) 0, main RAM (docked) 1047, bank 4 (flight) 36, bank 4 (docked) 3178, bank 7 (flight) 53, bank 7 (docked) 4968, bank 5 203, bank 6 112.
+Free, by place: main RAM 4, main RAM (flight) 0, main RAM (docked) 1047, bank 4 (flight) 114, bank 4 (docked) 3274, bank 7 (flight) 53, bank 7 (docked) 4968, bank 5 203, bank 6 112.
