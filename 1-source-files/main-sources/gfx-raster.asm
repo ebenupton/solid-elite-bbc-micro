@@ -28,7 +28,8 @@
 \ RAM.
 \
 \ ---------------------------------------------------------------- zero page
-\ &06-&27 are used (the caller saves/restores them around rendering).
+\ &06-&27 are used (the caller keeps what the game reads again of them: XX0
+\ and INF, gfx-frame.asm's F_FRAME).
 \   R_COLE, R_COLO  fill colour pair: byte for even rows, byte for odd rows
 \   R_XL, R_XR      span ends for R_SPAN / R_MARKDIRTY (inclusive pixels)
 \   R_CL, R_CR      clip window x min/max (inclusive). 1 <= CL <= CR <= 254

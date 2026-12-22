@@ -96,4 +96,4 @@ PCX_END  = PC_TU + 4 * 3  \ (the frame's f_hrec keeps &00 to here)
 DH_PL   = &10           \ the frame layer's hand-over to the disc part in the
 DH_N    = 12            \ flight code's bank 7 (DP_PREP: F_PLON to F_SUR, DH_N
 DH_BACK = &1C           \ bytes; DP_DRAW: the buffer), in the rasteriser's
-                        \ scratch zero page, which F_FRAME keeps
+                        \ scratch zero page (the game's temporaries)

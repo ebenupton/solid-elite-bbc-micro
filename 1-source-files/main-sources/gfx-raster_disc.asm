@@ -89,7 +89,7 @@ R_BDX01  = DPST% + &B40
  ASSERT R_BDX01 + 192 = DFSSAVE%
 
 R_COLE  = &06           \ the rasteriser's zero page (gfx-raster.asm), which
-R_COLO  = &07           \ F_FRAME keeps: the frame layer's inputs ...
+R_COLO  = &07           \ F_FRAME lends from the game: the frame layer's inputs ...
 R_XL    = &08
 R_XR    = &09
 R_CL    = &0A

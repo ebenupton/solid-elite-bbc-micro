@@ -76,7 +76,7 @@ F_SM = F_AL - F_SMSZ    \ that need not be aligned, which ends where the
 .F_RP   SKIP 29 * MAXSH \ the ship records (F_SHIP): INWK 0-8, XX16, XX0, each
 F_SZL = F_RP + 6 * MAXSH  \ a field to an array of MAXSH (the ship's z, INWK
 F_SZH = F_RP + 7 * MAXSH  \ 6-7: the sort's)
-.f_zsv  SKIP &22 + 16   \ F_FRAME's keep of &06-&27 and FZ's &D2-&E1
+.f_zsv  SKIP &22 + 16   \ F_FRAME's keep (XX0, INF, K3+10) and F_INIT's (&06-&27)
 F_SRN = MAXSH * 15      \ (the most faces is 15)
 .F_SR                   \ the ships' faces' levels (F_SHIP), with F_INIT's code
                         \ in their room until they are first written

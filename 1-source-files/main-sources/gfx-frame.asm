@@ -69,9 +69,9 @@ fz_n    = FZ+13
 fz_t    = FZ+14
 fz_u    = FZ+15
                         \ (the game's XX2, K3 and K4, dead between main loop
-                        \ iterations: F_FRAME keeps them with &06-&27 in f_zsv,
-                        \ and they hold nothing across f_game, as part 6 reads
-                        \ the faces' levels as XX2)
+                        \ iterations but for K3+10, which F_FRAME keeps in
+                        \ f_zsv with XX0 and INF; they hold nothing across
+                        \ f_game, as part 6 reads the faces' levels as XX2)
 
 R_COLE  = &06           \ the rasteriser's zero page inputs (gfx-raster.asm's
 R_COLO  = &07           \ names, which bank 5 assembles): the colour pair,
@@ -686,27 +686,25 @@ RPN = 4
 .ff1                    \ (the game's MFRAME has run L_SUN, the light for the
                         \ next iteration's ships, in bank 4)
 
- \ keep the zero page the rasteriser uses (&06-&27) and the frame layer's
- \ (&D2-&E1) in f_zsv, not on the stack: the frame's ship projection puts
- \ the vertices in XX3, page 1 from &0100, under the stack (six bytes a
- \ pass: &06-&25 and FZ, eight apart, then &26 and &27; a loop, not
- \ unrolled, as the room went to the disc layer's move into bank 7)
- LDX #7
+ \ keep what the game reads again of the zero page the rasteriser uses
+ \ (&06-&27) and the frame layer's (FZ, &D2-&E1), in f_zsv, not on the
+ \ stack (the frame's ship projection puts the vertices in XX3, page 1 from
+ \ &0100, under the stack): XX0 and INF (&1E-&21), which are game state,
+ \ and K3+10 (&DC), which TACTICS reads at TN13 as LL9 left it (the
+ \ original's quirk: a ship docks only if it is 0). Port (the BBC Master
+ \ port's F3, taken further): the rest (T1, SC, XX16, P, V, XX, YY, and
+ \ K3 and K4 but for K3+10) are the game's temporaries, which it writes
+ \ before it reads them again after a frame: over the gate's run, its
+ \ views and screens runs and bsunslot's events, no instruction reads one
+ \ of them after a frame before writing it (build_bp's zptaint), so they
+ \ are neither kept nor put back
 .ffz1
  FOR n, 0, 3
-  LDA &06 + 8 * n,X
-  STA f_zsv + 8 * n,X
+  LDA &1E + n
+  STA f_zsv + n
  NEXT
- LDA FZ,X
- STA f_zsv + &22,X
- LDA FZ + 8,X
- STA f_zsv + &2A,X
- DEX
- BPL ffz1
- LDA &26
- STA f_zsv + &20
- LDA &27
- STA f_zsv + &21
+ LDA &DC
+ STA f_zsv + 4
 
  BIT GMODE              \ the first space-mode frame since the screen was
  BPL ff0                \ cleared, or a disc command has used buffer 0 (the
@@ -764,22 +762,13 @@ RPN = 4
  BPL P%+5               \ code (f_gkeep)
  JSR f_gback
 
- LDX #7                 \ restore the zero page (kept at ff1)
-.ffz2
+.ffz2                   \ the game's XX0, INF and K3+10 back (kept at ff1)
  FOR n, 0, 3
-  LDA f_zsv + 8 * n,X
-  STA &06 + 8 * n,X
+  LDA f_zsv + n
+  STA &1E + n
  NEXT
- LDA f_zsv + &22,X
- STA FZ,X
- LDA f_zsv + &2A,X
- STA FZ + 8,X
- DEX
- BPL ffz2
- LDA f_zsv + &20
- STA &26
- LDA f_zsv + &21
- STA &27
+ LDA f_zsv + 4
+ STA &DC
 
  LDA F_BACK             \ show it at the next vertical sync (the interrupt
  STA GPEND              \ reads GPEND once GFLIP is set)
@@ -2374,8 +2363,8 @@ ENDIF
 \ the repair of the whole buffer), as tail calls: a frame's two, DP_PREP and
 \ DP_DRAW, through FT_DP (the first of each program's low pass, FTDP%), the
 \ others through farC; the planet's and the sun's discs this frame (F_PLON
-\ to F_SUR) handed over in the rasteriser's scratch zero page (DH_PL), which
-\ F_FRAME keeps, and the buffer (DH_BACK); the planet's half-width at row X
+\ to F_SUR) handed over in the rasteriser's scratch zero page (DH_PL), the
+\ game's temporaries, and the buffer (DH_BACK); the planet's half-width at row X
 \ or Y back in A
 
 .f6_dprep
@@ -3951,8 +3940,8 @@ SGOUT = 20
 
 \ f_gkeep: before the frame first runs game code (f_proj, f_dots' clouds),
 \ keep the game's zero page that the game reads afterwards and that game
-\ code changes, outside the rasteriser's &06-&27 and FZ (which F_FRAME
-\ keeps): RAND, Q, TGT, INWK 0-8, INWK+31 and XX19; the frame puts it back
+\ code changes, outside the rasteriser's &06-&27 and FZ (of which F_FRAME
+\ keeps XX0, INF and K3+10): RAND, Q, TGT, INWK 0-8, INWK+31 and XX19; the frame puts it back
 \ at its end (f_gback; f_gz bit 7: kept, until then). The rest it writes is
 \ the drawing's temporaries, written again before they are read
 
