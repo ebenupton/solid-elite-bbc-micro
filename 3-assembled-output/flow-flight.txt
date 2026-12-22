@@ -1,89 +1,88 @@
-hot &8000-&A8A3: 39 units, 10404 bytes, 0 free
+hot &8000-&A8A3: 38 units, 10404 bytes, 0 free
   &8000    22 S%
   &8016   945 Main flight loop (Part 1 of 16)..Main flight loop (Part 8 of 16)
   &83C7   128 Main flight loop (Part 11 of 16)..Main flight loop (Part 12 of 16)
   &8447   343 Main flight loop (Part 13 of 16)..SPIN
-  &859E    10 CTWOS
-  &85A8   130 PIX1..PIXEL2
-  &862A   890 STARS..STARS1
-  &89A4   256 sd_qc
-  &8AA4   258 STARS6
-  &8BA6    92 MVT3
-  &8C02   177 MVS5
-  &8CB3   101 BPRD..TACTICS (Part 2 of 7)
-  &8D18   255 STARS2..QSMUL
-  &8E17   242 MU5..MULT3
-  &8F09   100 SQUA..MU11
-  &8F6D   255 FMLTU2..MLTU2
-  &906C   131 TAS3..ADD
-  &90EF   178 DVID3B2
-  &91A1   114 BUMP2..ARCTAN
-  &9213   157 PTCLS
-  &92B0   171 NWSHP
-  &935B   245 PROJ..WPLS
-  &9450    95 CHKON..PLS6
-  &94AF   310 TT17..SFX
-  &95E5   202 ZINF..Main game loop (Part 6 of 6)
-  &96AF   169 TT102
-  &9758   101 RDKEY
-  &97BD    91 ECMOF..KYTB
-  &9818   276 DKJ1..DK2
-  &992C   110 LL28
-  &999A   101 S_SHIP
-  &99FF  1008 L_REC
-  &9DEF  1485 LL9 (Part 1 of 12)..LL9 (Part 6 of 12)
-  &A3BC   344 LL61..LL9 (Part 9 of 12)
-  &A514   339 MVEIT (Part 1 of 9)..MVEIT (Part 6 of 9)
-  &A667   115 MVEIT (Part 7 of 9)..MVEIT (Part 9 of 9)
-  &A6DA   103 MVS4
+  &859E   130 PIX1..PIXEL2
+  &8620   890 STARS..STARS1
+  &899A   256 sd_qc
+  &8A9A   258 STARS6
+  &8B9C    92 MVT3
+  &8BF8   177 MVS5
+  &8CA9   101 BPRD..TACTICS (Part 2 of 7)
+  &8D0E   255 STARS2..QSMUL
+  &8E0D   242 MU5..MULT3
+  &8EFF   100 SQUA..MU11
+  &8F63   255 FMLTU2..MLTU2
+  &9062   131 TAS3..ADD
+  &90E5   178 DVID3B2
+  &9197   114 BUMP2..ARCTAN
+  &9209   157 PTCLS
+  &92A6   171 NWSHP
+  &9351   245 PROJ..WPLS
+  &9446    95 CHKON..PLS6
+  &94A5   310 TT17..SFX
+  &95DB   202 ZINF..Main game loop (Part 6 of 6)
+  &96A5   169 TT102
+  &974E    20 SPS1
+  &9762   101 RDKEY
+  &97C7   276 DKJ1..DK2
+  &98DB   110 LL28
+  &9949   101 S_SHIP
+  &99AE  1008 L_REC
+  &9D9E  1485 LL9 (Part 1 of 12)..LL9 (Part 6 of 12)
+  &A36B   344 LL61..LL9 (Part 9 of 12)
+  &A4C3   339 MVEIT (Part 1 of 9)..MVEIT (Part 6 of 9)
+  &A616   115 MVEIT (Part 7 of 9)..MVEIT (Part 9 of 9)
+  &A689   184 MVS4
   &A741   195 MV40
   &A804   160 SCAN
-hotm &79C9-&7DFF: 20 units, 1079 bytes, 0 free
+hotm &79C9-&7DFF: 18 units, 1079 bytes, 0 free
   &79C9     9 LTLI
-  &79D2     3 DEEOR
-  &79D5    41 SUNSC
-  &79FE    38 MAS3
-  &7A24    75 HITCH
-  &7A6F    76 MLS2..MLS1
-  &7ABB    77 MUT2..MULT1
-  &7B08    43 DV42..DVID4
-  &7B33    23 cntr
-  &7B4A    81 DOT..CPIX2
-  &7B9B    20 SPS1
-  &7BAF    51 DKS1..DKS2
-  &7BE2    73 SHPPT
-  &7C2B    60 LL5
-  &7C67    79 L5SET
-  &7CB6    86 H_CIRC
-  &7D0C    28 MFRAME
-  &7D28    76 H_LL42..H_EE31
+  &79D2    41 SUNSC
+  &79FB    75 HITCH
+  &7A46    76 MLS2..MLS1
+  &7A92    77 MUT2..MULT1
+  &7ADF    43 DV42..DVID4
+  &7B0A    81 DOT..CPIX2
+  &7B5B    19 GINF
+  &7B6E    91 ECMOF..KYTB
+  &7BC9    51 DKS1..DKS2
+  &7BFC    73 SHPPT
+  &7C45    60 LL5
+  &7C81    79 L5SET
+  &7CD0    86 H_CIRC
+  &7D26    76 H_LL42..H_EE31
+  &7D72     2 LL9 (Part 11 of 12)..LL9 (Part 12 of 12)
   &7D74    87 MVT1
   &7DCB    53 MVT6
-hotx &7E00-&7E5F: 6 units, 96 bytes, 0 free
-  &7E00    10 MULT12
-  &7E0A    16 GCASH
-  &7E1A    16 SHD..DENGY
-  &7E2A    18 SPS3
-  &7E3C    19 GINF
-  &7E4F    17 H_DOT
-hot4 &BB42-&BBFF: 17 units, 133 bytes, 57 free
+hotx &7E00-&7E5F: 5 units, 96 bytes, 0 free
+  &7E00     3 DEEOR
+  &7E03    24 MAS2
+  &7E1B    23 cntr
+  &7E32    18 SPS3
+  &7E44    28 MFRAME
+hot4 &BB42-&BBFF: 20 units, 186 bytes, 4 free
   &BB42    13 INBAY
-  &BB4F     1 FLKB
-  &BB50    14 MAS2
-  &BB5E     5 MU6
-  &BB63    12 SUNE
-  &BB6F    13 FAROF..FAROF2
-  &BB7C     7 MAS4
-  &BB83     9 DPLT
-  &BB8C     4 SHCOL
-  &BB90     6 RECM
-  &BB96     6 LL9F
-  &BB9C    14 H_PTCLS
-  &BBAA    14 H_PTCLSE
-  &BBB8    11 LL42F
-  &BBC3     1 LL9 (Part 9 of 12), drawing..LL9 (Part 10 of 12)
-  &BBC4     2 LL9 (Part 11 of 12)..LL9 (Part 12 of 12)
-  &BBC6     1 LL9 (Part 12 of 12), drawing
+  &BB4F    10 CTWOS
+  &BB59     1 FLKB
+  &BB5A     5 MU6
+  &BB5F    10 MULT12
+  &BB69    16 GCASH
+  &BB79    16 SHD..DENGY
+  &BB89    12 SUNE
+  &BB95    13 FAROF..FAROF2
+  &BBA2     7 MAS4
+  &BBA9     9 DPLT
+  &BBB2     4 SHCOL
+  &BBB6     6 RECM
+  &BBBC     6 LL9F
+  &BBC2    14 H_PTCLS
+  &BBD0    14 H_PTCLSE
+  &BBDE    17 H_DOT
+  &BBEF    11 LL42F
+  &BBFA     1 LL9 (Part 9 of 12), drawing..LL9 (Part 10 of 12)
+  &BBFB     1 LL9 (Part 12 of 12), drawing
 c5 (the tails C5TAILS, 65 bytes each, the tails' ends C5PTAILS and the places C5LO%, C5GAP%, C5HI%): 31 units and 27 stubs, 1273 bytes, 92 free
   &87BF-&87FF tail 7: 63 bytes, 2 free
   &87BF      63 HEE31

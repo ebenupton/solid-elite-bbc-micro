@@ -7692,6 +7692,7 @@ sd_bt = K+3             \ The sign of -beta (K is not touched by LL28,
 \       Type: Subroutine
 \   Category: Maths (Arithmetic)
 \    Summary: Calculate A = x_hi^2 + y_hi^2 + z_hi^2 in the K% block
+\       Area: cold 6
 \
 \ ------------------------------------------------------------------------------
 \
@@ -7703,6 +7704,10 @@ sd_bt = K+3             \ The sign of -beta (K is not touched by LL28,
 \ returning A = &FF if the calculation overflows a one-byte result. The K%
 \ workspace contains the ship data blocks, so the offset in Y must be 0 or a
 \ multiple of NI% (as each block in K% contains NI% bytes).
+\
+\ Port: in the cold 6 pass, to free its bytes on the hot side for the BBC
+\ Master port's speed-ups (its only caller, the main loop's part 15, runs it
+\ about once in 60 iterations, for the station's or the planet's distance)
 \
 \ ------------------------------------------------------------------------------
 \
@@ -14403,6 +14408,8 @@ ENDMACRO
  JSR MULT1              \ |Q| <> 0: set (A P) = Q * A (MULT1 has already set
                         \ T to the sign of the result, and |A| < &80, so this
                         \ is the head of ADD without the AND and STA T)
+
+.mad1a                  \ (MVS4's mv4m joins here, with its own product)
 
  STA T1                 \ Store A in T1, as ADD does
 
@@ -36334,7 +36341,12 @@ LIGHT_SUN = TRUE
  LDA ALPHA              \ Set Q = alpha (the roll angle to rotate through)
  STA Q
 
- ASL A                  \ Port: if |alpha| = 0 (alpha = 0 or &80) and nosev_y
+ AND #%01111111         \ Port: patch |alpha| into mv4m, which does the two
+ STA mv4m+1             \ MADs below (the BBC Master port's G2), and Z from
+ STA mv4a+1             \ it for the test below
+ STA mv4b+1
+
+                        \ Port: if |alpha| = 0 (alpha = 0 or &80) and nosev_y
  BNE mvs4a              \ is not -0 (nosev_y_hi <> &80), then the first MAD
  LDA INWK+3,Y           \ below leaves nosev_y unchanged, and everything else
  CMP #%10000000         \ it writes (A, X, flags, P, T, T1, R, S) is written
@@ -36355,7 +36367,7 @@ LIGHT_SUN = TRUE
  LDA INWK+1,Y           \ Set A = -nosev_x_hi
  EOR #%10000000
 
- JSR MAD                \ Set (A X) = Q * A + (S R)
+ JSR mv4m               \ Set (A X) = Q * A + (S R) (Port: MAD, by mv4m)
  STA INWK+3,Y           \           = alpha * -nosev_x_hi + nosev_y
  STX INWK+2,Y           \
                         \ and store (A X) in nosev_y, so this does:
@@ -36374,7 +36386,7 @@ LIGHT_SUN = TRUE
 
                         \ Port: A = nosev_y_hi still, from the STA above
 
- JSR MAD                \ Set (A X) = Q * A + (S R)
+ JSR mv4m               \ Set (A X) = Q * A + (S R) (Port: MAD, by mv4m)
  STA INWK+1,Y           \           = alpha * nosev_y_hi + nosev_x
  STX INWK,Y             \
                         \ and store (A X) in nosev_x, so this does:
@@ -36387,7 +36399,12 @@ LIGHT_SUN = TRUE
  LDA BETA               \ Set Q = beta (the pitch angle to rotate through)
  STA Q
 
- ASL A                  \ Port: if |beta| = 0 (beta = 0 or &80) and nosev_y
+ AND #%01111111         \ Port: patch |beta| into mv4m
+ STA mv4m+1             \ (and Z from it for the test below)
+ STA mv4a+1
+ STA mv4b+1
+
+                        \ Port: if |beta| = 0 (beta = 0 or &80) and nosev_y
  BNE mvs4c              \ is not -0 (nosev_y_hi <> &80), then the next MAD
  LDA INWK+3,Y           \ leaves nosev_y unchanged, and everything else it
  CMP #%10000000         \ writes (A, X, flags, P, T, T1, R, S) is written
@@ -36407,7 +36424,7 @@ LIGHT_SUN = TRUE
  LDA INWK+5,Y           \ Set A = -nosev_z_hi
  EOR #%10000000
 
- JSR MAD                \ Set (A X) = Q * A + (S R)
+ JSR mv4m               \ Set (A X) = Q * A + (S R) (Port: MAD, by mv4m)
  STA INWK+3,Y           \           = beta * -nosev_z_hi + nosev_y
  STX INWK+2,Y           \
                         \ and store (A X) in nosev_y, so this does:
@@ -36426,7 +36443,7 @@ LIGHT_SUN = TRUE
 
                         \ Port: A = nosev_y_hi still, from the STA above
 
- JSR MAD                \ Set (A X) = Q * A + (S R)
+ JSR mv4m               \ Set (A X) = Q * A + (S R) (Port: MAD, by mv4m)
  STA INWK+5,Y           \           = beta * nosev_y_hi + nosev_z
  STX INWK+4,Y           \
                         \ and store (A X) in nosev_z, so this does:
@@ -36434,6 +36451,70 @@ LIGHT_SUN = TRUE
                         \ nosev_z = nosev_z + beta * nosev_y_hi
 
  RTS                    \ Return from the subroutine
+
+.mv4m
+
+                        \ Port: MAD for MVS4, with |Q| patched in by MVS4:
+                        \ (A X) = Q * A + (S R), with P, T, T1, X, the flags
+                        \ and the result as MAD leaves them, and Y kept. The
+                        \ product (A P) = |A| * |Q| with the sign of A EOR Q
+                        \ comes from the quarter squares, as MULT1 makes it,
+                        \ but with both indices in registers and no call:
+                        \
+                        \   |A| * |Q| = QS(|A| + |Q|) - QS(||A| - |Q||)
+                        \
+                        \ then MAD's ADD follows, at mad1a. When |Q| = 0 this
+                        \ is MAD itself
+
+ LDX #0                 \ (patched: |Q|) If |Q| = 0, jump to MAD
+ BEQ mv4z
+
+ STY mv4y+1             \ Keep Y
+
+ STA T1                 \ Set T = the sign of Q * A, as MULT1 does (T1 is set
+ EOR Q                  \ again at mad1a)
+ AND #%10000000
+ STA T
+
+ LDA T1                 \ Set Y = |A|
+ AND #%01111111
+ TAY
+
+ CLC                    \ Set X = |A| + |Q|, which is below 256
+
+.mv4a
+
+ ADC #0                 \ (patched: |Q|)
+ TAX
+
+ TYA                    \ Set Y = ||A| - |Q||
+ SEC
+
+.mv4b
+
+ SBC #0                 \ (patched: |Q|)
+ BCS P%+6
+ EOR #&FF
+ ADC #1
+ TAY
+
+ LDA QSL,X              \ Set (A P) = QS(|A| + |Q|) - QS(||A| - |Q||), with
+ SEC                    \ the sign in T
+ SBC QSL,Y
+ STA P
+ LDA QSH,X
+ SBC QSH,Y
+ ORA T
+
+.mv4y
+
+ LDY #0                 \ (patched: Y) Y back, C clear, as MULT1 returns, and
+ CLC                    \ on in MAD
+ JMP mad1a
+
+.mv4z
+
+ JMP MAD                \ |Q| = 0: MAD itself
 
 \ ******************************************************************************
 \
