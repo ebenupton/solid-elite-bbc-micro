@@ -768,6 +768,19 @@ RPN = 4
  BPL P%+5               \ code (f_gkeep)
  JSR f_gback
 
+IF _FPOISON              \ (make fpoison=yes, a test build: every byte of
+ LDA #&A5               \ &06-&27 and FZ poisoned with &A5 EOR MCNT before
+ EOR MCNT               \ the kept ones are put back, to show that the game
+ LDX #&27 - &06         \ reads none of the others after a frame before it
+.ffp1                   \ writes them, as BBC Master Elite's FPOISON does)
+ STA &06,X
+ CPX #16
+ BCS P%+4
+ STA FZ,X
+ DEX
+ BPL ffp1
+ENDIF
+
 .ffz2                   \ the game's XX0, INF and K3+10 back (kept at ff1)
  FOR n, 0, 3
   LDA f_zsv + n

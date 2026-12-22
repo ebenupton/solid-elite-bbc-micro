@@ -29,6 +29,10 @@ PYTHON?=python
 #                       (the beach ball and the craters: the circle engine's
 #                       game part at the end of the flight code's bank 4)
 #
+#   fpoison=yes         A test build: the frame layer poisons the zero page
+#                       that it does not keep for the game (F_FRAME), at the
+#                       end of each frame
+#
 # So, for example:
 #
 #   make commander=max match=no verify=no
@@ -79,6 +83,12 @@ else
   interlace-fix=FALSE
 endif
 
+ifeq ($(fpoison), yes)
+  fpoison-on=TRUE
+else
+  fpoison-on=FALSE
+endif
+
 ifeq ($(circles), off)
   circles-on=FALSE
 else
@@ -97,6 +107,7 @@ all:
 	echo _MAX_COMMANDER=$(max-commander) >> 1-source-files/main-sources/elite-build-options.asm
 	echo _INTERLACE_FIX=$(interlace-fix) >> 1-source-files/main-sources/elite-build-options.asm
 	echo _CIRCLES=$(circles-on) >> 1-source-files/main-sources/elite-build-options.asm
+	echo _FPOISON=$(fpoison-on) >> 1-source-files/main-sources/elite-build-options.asm
 	$(PYTHON) 2-build-files/streams.py measure > 3-assembled-output/compile.txt
 	$(PYTHON) 2-build-files/bank5.py $(BEEBASM)
 	$(BEEBASM) -i 1-source-files/main-sources/elite-missile.asm -v >> 3-assembled-output/compile.txt
