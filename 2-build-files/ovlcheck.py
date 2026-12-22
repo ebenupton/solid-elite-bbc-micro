@@ -14,6 +14,12 @@ import collections, re, sys
 SRC = "1-source-files/main-sources/elite-source-flight.asm"
 NORETURN = {"DEATH2", "DEATH", "RSHIPS", "INBAY", "DOENTRY", "FRCE", "TT100", "MLOOP",
             "GOIN", "BEGIN", "TT170"}
+# A call into another overlay that returns into code that never returns to
+# the overlay that reached it: GOIN (in the main loop's part 9) draws the
+# launch tunnel (HFS2, overlay 1) and goes to the docking bay (DOENTRY), so
+# the escape pod (ESCAPE, overlay 2), which reaches part 9 through LL9F's
+# frame (MFRAME, M%) and jumps to GOIN at its end, is never returned to
+ALLOW = {("Main flight loop (Part 9 of 16)", "HFS2")}
 NOTCODE = re.compile(r"(\.|SKIP|EQU|ORG|ASSERT|PRINT|IF|ELSE|ENDIF|INCLUDE|SAVE|CLEAR|GUARD)|\S+\s*=")
 
 src = open(SRC, encoding="latin-1").read().split("\n")
@@ -54,7 +60,7 @@ for n in sorted({o for o in ovl.values() if o}):
     while stack:
         x = stack.pop()
         for y in calls[x]:
-            if ovl[y] not in (None, n):
+            if ovl[y] not in (None, n) and (x, y) not in ALLOW:
                 print("ovlcheck: %s (reached from overlay %s's %s) calls %s in overlay %s"
                       % (x, n, via[x], y, ovl[y]))
                 bad += 1

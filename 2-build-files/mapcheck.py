@@ -171,8 +171,10 @@ for n in (1, 2):
     nlab += inside(FL, OUT + "elite-flight-ovl%d.asm" % n, FL["OVL%"], ovl_end, "the overlay region")
 for f in ("gfx-raster_disc", "gfx-raster_disc2", "gfx-raster_dpatch", "gfx-frame", "gfx-merid"):
     nlab += inside(FL, OUT + "%s-bank7.asm" % f, FL["WIN7%"], FL["WIN7_END%"], "the renderer's window")
-nlab += inside(FL, OUT + "gfx-frame-bank7low.asm", disc7, FL["DISC7_END%"], "the disc part's tables")
-nlab += inside(FL, OUT + "gfx-frame-bank7gap.asm", FL["GAP7%"], FL["GAP7_END%"], "bank 7's free bytes before the disc part's tables")
+for f in ("gfx-frame", "gfx-raster_disc"):
+    nlab += inside(FL, OUT + "%s-bank7low.asm" % f, disc7, FL["DISC7_END%"], "the disc part's tables")
+for f in ("gfx-frame", "gfx-raster_disc"):
+    nlab += inside(FL, OUT + "%s-bank7gap.asm" % f, FL["GAP7%"], FL["GAP7_END%"], "bank 7's free bytes before the disc part's tables")
 nlab += inside(FL, OUT + "gfx-frame-bank7entries.asm", dpent, FL["DPENT_END%"], "the disc part's entries")
 order("docked bank 7", [("the face lists and the cold pass", 0x8000, DK["COLD_END%"]),
                         ("the disc part's entries", dpent, DK["DPENT_END%"])])

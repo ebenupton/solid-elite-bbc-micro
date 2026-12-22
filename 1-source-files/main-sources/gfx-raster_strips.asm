@@ -94,8 +94,8 @@
   TAY
   DEY
   LDX r_ol
-  LDA #0
-  BEQ p0                  \ (always; NMOS: no BRA, so to .l0's JSR rs_put)
+  JSR rs_putk             \ (black: rs_putk, gfx-raster_disc.asm)
+  JMP e0                  \ (NMOS: no BRA)
 .l0
   LDA r_ol
   CMP rs_t3
@@ -215,13 +215,12 @@
   TAY
   DEY
   LDA r_c1
-  BCC p4                  \ (always)
+  JSR rs_put
+  JMP x                   \ (NMOS: no BRA)
 .l4
   LDY r_oe
   DEY
   TAX
-  LDA #0
-.p4
-  JSR rs_put
+  JSR rs_putk             \ (black: rs_putk, gfx-raster_disc.asm)
 .x
 }

@@ -60,7 +60,7 @@ def row(space, start, end, what, used=None):
 
 progm, progm_end = C["PROGM_P"], C["PROGM_END_P"]
 resa_end, = printed(r"Resident block A: &0400-&([0-9A-F]+)")
-row("main RAM", 0x0000, 0x0100, "zero page: the game's (the rasteriser's &06-&27 and the frame layer's &D2-&E1 during a frame, kept)")
+row("main RAM", 0x0000, 0x0100, "zero page: the game's (the rasteriser's &06-&27 and the frame layer's &D2-&E1 during a frame, which keeps the game's XX0, INF and K3+10 across it)")
 row("main RAM", 0x0100, 0x0200, "the stack, down from `&01FF`, and `XX3`, the heap of projected vertices, up from `&0100`, sharing the page as in the original (as measured over the gate's runs and an eight-session soak, `page1Watch`: in flight the stack down to `&01BA` and `XX3` up to `&016F`, 74 bytes untouched; docked the stack down to `&01B1`, `XX3` up to `&0193` and the filing system's writes up to `&010B`, 29 untouched)")
 row("main RAM", 0x0300, 0x03D0, "`UP`, the game's workspace")
 row("main RAM", 0x0400, C["PFVA_P"], "resident block A (`elite-resident.asm`): `BANKS`, the far calls, `PCLI` with `dfsin`, `dfsout`, `pload`, `WRCHR`, `BRKR`, the last saved commander and the break handler, `IRQG`", resa_end + 1 - 0x0400)
@@ -105,7 +105,8 @@ dpst = dfss - 0xC00
 row("bank 7 (flight)", 0x8000, FL["OVL%"], "the cold pass, `QQ18`")
 m = re.search(r"Flight overlays: &([0-9A-F]+) -&([0-9A-F]+)  \(1: (\d+)  bytes, 2: (\d+)", cp)
 disc7, dpent = C["DISC7_P"], C["DPENT_P"]
-row("bank 7 (flight)", FL["OVL%"], disc7, "the overlay region (`D.OV1` %s bytes, `D.OV2` %s), then the bank's free bytes, before the disc part's tables at their fixed place (`DISC7%%`)" % (m.group(3), m.group(4)), max(int(m.group(3)), int(m.group(4))))
+row("bank 7 (flight)", FL["OVL%"], FL["GAP7%"], "the overlay region (`D.OV1` %s bytes, `D.OV2` %s)" % (m.group(3), m.group(4)), max(int(m.group(3)), int(m.group(4))))
+row("bank 7 (flight)", FL["GAP7%"], disc7, "the renderer's code in the bank's free bytes (`GAP7%`: `gfx-frame.asm`'s and `gfx-raster_disc.asm`'s bank 7 gap passes, `f_dforget`, `rs_putk` and `r_swk`), then free bytes before the disc part's tables at their fixed place (`DISC7%`)", FL["GAP7_END%"] - FL["GAP7%"])
 row("bank 7 (flight)", disc7, FL["WIN7%"], "the frame layer's disc part's tables, page aligned (`gfx-frame.asm`'s bank 7 low pass: the discs' half-widths `F_HW`, `F_HW2`, their rows `R_NDISCL` to `R_NDX3`, the planet's records kept), then free bytes before the renderer's window at its fixed place (`WIN7FIX%`)", FL["DISC7_END%"] - disc7)
 row("bank 7 (flight)", FL["WIN7%"], dpent, "the renderer's window (bank 7 passes: the disc layer's painter with its strips, the second disc, their operands' patch, then the frame layer's disc part, `gfx-frame.asm`'s and `gfx-merid.asm`'s, which makes the rows)", FL["WIN7_END%"] - FL["WIN7%"])
 row("bank 7 (flight)", dpent, dpst, "the disc part's entries (`DPENT%`), which the frame layer calls through `farC`", FL["DPENT_END%"] - dpent)

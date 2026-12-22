@@ -83,7 +83,7 @@ hot4 &BB42-&BBFF: 20 units, 186 bytes, 4 free
   &BBEF    11 LL42F
   &BBFA     1 LL9 (Part 9 of 12), drawing..LL9 (Part 10 of 12)
   &BBFB     1 LL9 (Part 12 of 12), drawing
-c5 (the tails C5TAILS, 65 bytes each, the tails' ends C5PTAILS and the places C5LO%, C5GAP%, C5HI%): 31 units and 27 stubs, 1273 bytes, 92 free
+c5 (the tails C5TAILS, 65 bytes each, the tails' ends C5PTAILS and the places C5LO%, C5GAP%, C5HI%): 33 units and 27 stubs, 1313 bytes, 52 free
   &87BF-&87FF tail 7: 63 bytes, 2 free
   &87BF      63 HEE31
   &88BF-&88FF tail 8: 65 bytes, 0 free
@@ -92,75 +92,77 @@ c5 (the tails C5TAILS, 65 bytes each, the tails' ends C5PTAILS and the places C5
   &8ABF-&8AFF tail 10: 64 bytes, 1 free
   &8ABF      59 OOPS
   &8AFA       5 x5_PIXEL2
-  &8FBF-&8FFF tail 15: 62 bytes, 3 free
+  &8FBF-&8FFF tail 15: 65 bytes, 0 free
   &8FBF      57 CLYNS
-  &8FF8       5 x5_m
-  &91BF-&91FF tail 17: 62 bytes, 3 free
+  &8FF8       8 SPBT
+  &91BF-&91FF tail 17: 65 bytes, 0 free
   &91BF      49 EDGES
   &91F0      13 SPS4
+  &91FD       3 ECBT
   &92BF-&92FF tail 18: 63 bytes, 2 free
   &92BF      46 cpl
   &92ED      17 GTHG
-  &93BF-&93FF tail 19: 65 bytes, 0 free
-  &93BF      40 Ze
-  &93E7      25 var
-  &94BF-&94FF tail 20: 63 bytes, 2 free
-  &94BF      38 FRS1
-  &94E5      25 MSBAR
-  &95BF-&95FF tail 21: 64 bytes, 1 free
-  &95BF      34 TAS4
-  &95E1      30 SPLV
-  &96BF-&96FF tail 22: 62 bytes, 3 free
-  &96BF      34 tnpr1..tnpr
-  &96E1      28 LL129
-  &97BF-&97FF tail 23: 65 bytes, 0 free
-  &97BF      33 TT146
-  &97E0      32 FLIP
-  &80F3-&80FF place 0p: 13 bytes, 0 free
-  &80F3      13 ECBLB2
+  &93BF-&93FF tail 19: 64 bytes, 1 free
+  &93BF      42 ECBLB2..BULB
+  &93E9      22 THERE
+  &94BF-&94FF tail 20: 65 bytes, 0 free
+  &94BF      40 Ze
+  &94E7      25 var
+  &95BF-&95FF tail 21: 63 bytes, 2 free
+  &95BF      38 FRS1
+  &95E5      25 MSBAR
+  &96BF-&96FF tail 22: 64 bytes, 1 free
+  &96BF      34 TAS4
+  &96E1      30 SPLV
+  &97BF-&97FF tail 23: 62 bytes, 3 free
+  &97BF      34 tnpr1..tnpr
+  &97E1      28 LL129
+  &80F3-&80FF place 0p: 12 bytes, 1 free
+  &80F3      12 ping
   &81F3-&81FF place 1p: 12 bytes, 1 free
-  &81F3      12 ping
-  &82F3-&82FF place 2p: 12 bytes, 1 free
-  &82F3      12 BAD
-  &83F3-&83FF place 3p: 11 bytes, 2 free
-  &83F3      11 ZERO
+  &81F3      12 BAD
+  &82F3-&82FF place 2p: 11 bytes, 2 free
+  &82F3      11 ZERO
+  &83F3-&83FF place 3p: 10 bytes, 3 free
+  &83F3      10 DET1
   &84F3-&84FF place 4p: 10 bytes, 3 free
-  &84F3      10 DET1
-  &85F3-&85FF place 5p: 10 bytes, 3 free
-  &85F3      10 KS1
+  &84F3      10 KS1
+  &85F3-&85FF place 5p: 9 bytes, 4 free
+  &85F3       9 SFS2
   &86F3-&86FF place 6p: 9 bytes, 4 free
-  &86F3       9 SFS2
-  &89F3-&89FF place 9p: 9 bytes, 4 free
-  &89F3       9 NwS1
-  &A74C-&A7FF place lo: 177 bytes, 3 free
+  &86F3       9 NwS1
+  &89F3-&89FF place 9p: 10 bytes, 3 free
+  &89F3       5 x5_m
+  &89F8       5 x5_MAS2
+  &A74C-&A7FF place lo: 178 bytes, 2 free
   &A74C     125 SHAND
-  &A7C9      25 msblob
-  &A7E2      22 THERE
-  &A7F8       5 x5_MAS2
-  &B3D0-&B3FF place gap: 45 bytes, 3 free
-  &B3D0       5 x5_MULTU
-  &B3D5       5 x5_FMLTU
-  &B3DA       5 x5_MULT12
-  &B3DF       5 x5_MAD
-  &B3E4       5 x5_ADD
-  &B3E9       5 x5c_TT54
-  &B3EE       5 x5c_TT67
-  &B3F3       5 x5c_pr5
-  &B3F8       5 x5c_TT68
-  &BEC2-&BFFF place hi: 267 bytes, 51 free
+  &A7C9      33 TT146
+  &A7EA       5 x5_MULTU
+  &A7EF       5 x5_FMLTU
+  &A7F4       5 x5_MULT12
+  &A7F9       5 x5_MAD
+  &B3D0-&B3FF place gap: 47 bytes, 1 free
+  &B3D0      32 FLIP
+  &B3F0       5 x5_ADD
+  &B3F5       5 x5c_TT54
+  &B3FA       5 x5c_TT67
+  &BEC2-&BFFF place hi: 302 bytes, 16 free
   &BEC2     106 TT24
   &BF2C      91 WARP
-  &BF87       5 x5c_TT27
-  &BF8C       5 x5_NWSHP
-  &BF91       5 x5_KILLSHP
-  &BF96       5 x5_ZINF
-  &BF9B       5 x5_DORND
-  &BFA0       5 j5c_DEATH
-  &BFA5       5 x5x_TAS2
-  &BFAA       5 x5_EXNO3
-  &BFAF       5 x5_NOISE
-  &BFB4       5 x5c_OUCH
-  &BFB9       5 x5x_LL145
-  &BFBE       5 x5_MVT1
-  &BFC3       5 x5x_LOOK1
-  &BFC8       5 x5c_LYN
+  &BF87      25 msblob
+  &BFA0       5 x5c_pr5
+  &BFA5       5 x5c_TT68
+  &BFAA       5 x5c_TT27
+  &BFAF       5 x5_NWSHP
+  &BFB4       5 x5_KILLSHP
+  &BFB9       5 x5_ZINF
+  &BFBE       5 x5_DORND
+  &BFC3       5 j5c_DEATH
+  &BFC8       5 x5x_TAS2
+  &BFCD       5 x5_EXNO3
+  &BFD2       5 x5_NOISE
+  &BFD7       5 x5c_OUCH
+  &BFDC       5 x5x_LL145
+  &BFE1       5 x5_MVT1
+  &BFE6       5 x5x_LOOK1
+  &BFEB       5 x5c_LYN

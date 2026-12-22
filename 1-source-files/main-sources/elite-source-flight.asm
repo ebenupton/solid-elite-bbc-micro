@@ -10081,13 +10081,18 @@ sd_bt = K+3             \ The sign of -beta (K is not touched by LL28,
 \       Type: Subroutine
 \   Category: Flight
 \    Summary: Launch our escape pod
-\       Area: overlay 1
+\       Area: overlay 2
 \
 \ ------------------------------------------------------------------------------
 \
 \ This routine displays our doomed Cobra Mk III disappearing off into the ether
 \ before arranging our replacement ship. Called when we press ESCAPE during
 \ flight and have an escape pod fitted.
+\
+\ Port: in overlay 2, the smaller, rather than with the other event routines in
+\ overlay 1, which sizes bank 7's overlay region: it calls into neither
+\ overlay and never returns (GOIN), so it can be in either, and the region's
+\ bytes it leaves go to the renderer's room before DISC7% (GAP7%)
 \
 \ ******************************************************************************
 
@@ -22326,7 +22331,7 @@ ENDMACRO
 \       Type: Subroutine
 \   Category: Dashboard
 \    Summary: Light up the E.C.M. indicator bulb ("E") on the dashboard
-\       Area: cold
+\       Area: cold 5
 \
 \ ******************************************************************************
 
@@ -22350,7 +22355,7 @@ ENDMACRO
 \       Type: Subroutine
 \   Category: Dashboard
 \    Summary: Light up the space station indicator ("S") on the dashboard
-\       Area: cold
+\       Area: cold 5
 \
 \ ******************************************************************************
 
@@ -22372,7 +22377,7 @@ ENDMACRO
 \       Type: Subroutine
 \   Category: Dashboard
 \    Summary: Draw an indicator bulb on the dashboard
-\       Area: cold
+\       Area: cold 5
 \
 \ ------------------------------------------------------------------------------
 \
@@ -22391,6 +22396,12 @@ ENDMACRO
 \ Other entry points:
 \
 \   BULB-2              Set the Y screen address
+\
+\
+\ Port: the bulbs (ECBLB, SPBLB, BULB and their bitmaps) are in the cold 5
+\ pass, which their callers reach through stubs as they reached the cold
+\ pass, to give the cold pass's bytes to the renderer's room before DISC7%
+\ (GAP7%) for the BBC Master port's black strips (r_swk)
 \
 \ ******************************************************************************
 
@@ -22426,7 +22437,7 @@ ENDMACRO
 \       Type: Variable
 \   Category: Dashboard
 \    Summary: The character bitmap for the E.C.M. indicator bulb
-\       Area: cold
+\       Area: cold 5
 \
 \ ------------------------------------------------------------------------------
 \
@@ -22457,7 +22468,7 @@ ENDMACRO
 \       Type: Variable
 \   Category: Dashboard
 \    Summary: The bitmap definition for the space station indicator bulb
-\       Area: cold
+\       Area: cold 5
 \
 \ ------------------------------------------------------------------------------
 \
@@ -37093,7 +37104,12 @@ LIGHT_SUN = TRUE
 \       Type: Subroutine
 \   Category: Flight
 \    Summary: Draw the laser crosshairs
-\       Area: cold
+\       Area: cold 6
+\
+\
+\ Port: in the cold 6 pass with its caller (LOOK1) and LO2, rather than the
+\ cold pass, to give the cold pass's bytes to the renderer's room before
+\ DISC7% (GAP7%) for the BBC Master port's black strips (r_swk)
 \
 \ ******************************************************************************
 

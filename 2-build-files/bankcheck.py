@@ -48,7 +48,8 @@ HOTCOPIES = ("config", "low", "hot", "hotm", "hotx", "hot4", "blueprints")   # (
 WINDOW7 = {"flight": (OUT + "gfx-raster_disc-bank7.asm", SRC + "gfx-raster_strips.asm",
                       OUT + "gfx-raster_disc2-bank7.asm", OUT + "gfx-raster_dpatch-bank7.asm",
                       OUT + "gfx-frame-bank7.asm", OUT + "gfx-merid-bank7.asm",
-                      OUT + "gfx-frame-bank7low.asm", OUT + "gfx-frame-bank7gap.asm", OUT + "gfx-frame-bank7entries.asm")}
+                      OUT + "gfx-frame-bank7low.asm", OUT + "gfx-raster_disc-bank7low.asm", OUT + "gfx-frame-bank7gap.asm", OUT + "gfx-raster_disc-bank7gap.asm",
+                      OUT + "gfx-frame-bank7entries.asm")}
                         # (bank 7's renderer window: the renderer's bank 7 passes, and the file
                         # gfx-raster_disc.asm INCLUDEs; elite-layout-flight.asm)
 MNEM = set(("ADC AND ASL BCC BCS BEQ BIT BMI BNE BPL BRK BVC BVS CLC CLD CLI CLV CMP CPX CPY "

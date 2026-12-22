@@ -177,11 +177,12 @@ IF _CIRCLES             \ the circle engine's variables (elite-map.asm): the
 
                         \ Port: the renderer's code in the bank's free bytes
                         \ before the disc part's tables (gfx-frame.asm's bank 7
-                        \ gap pass: f_dforget)
+                        \ gap pass: f_dforget; gfx-raster_disc.asm's: r_swk)
 
 .GAP7%
 
  INCLUDE "3-assembled-output/gfx-frame-bank7gap.asm"
+ INCLUDE "3-assembled-output/gfx-raster_disc-bank7gap.asm"
 
 .GAP7_END%
 
@@ -194,6 +195,7 @@ IF _CIRCLES             \ the circle engine's variables (elite-map.asm): the
                         \ after the painter
 
  INCLUDE "3-assembled-output/gfx-frame-bank7low.asm"
+ INCLUDE "3-assembled-output/gfx-raster_disc-bank7low.asm"
 
 .DISC7_END%
 

@@ -1070,8 +1070,7 @@ NEXT
   TAX
   AND #&FC
   STA r_wmin
-  LDA #0                  \ (black: NMOS has no STZ, so through r_sw's
-  JSR r_sw                \ STA RZ_COL)
+  JSR r_swk               \ (black: r_swk)
 .right                    \ (r_wmin and rw_r already set by the left end's strip)
   LDA RZ_T3
   CMP RZ_T1
@@ -1082,8 +1081,7 @@ NEXT
   TAX
 .rshr2                    \ (entered here from .rqs1 with X = nR+1 or oL)
   LDY RZ_T1
-  LDA #0                  \ (black, through r_sw's STA RZ_COL)
-  JSR r_sw
+  JSR r_swk               \ (black: r_swk)
   LDX RZ_Y
   LDA RZ_T1               \ rw_r: the bytes written
   ORA #3
@@ -1559,3 +1557,117 @@ r_c1 = r_cB
 .r_nk    EQUB 0
 .r_ol    EQUB 0         \ raster_strips.asm: the left ends, old, new
 .r_nl    EQUB 0
+
+\       Area: bank 7 gap
+
+\ r_swk: r_sw in black (Port: the BBC Master port's D4, for the NMOS 6502),
+\ for the strips that go black (r_dp2's shrunk ends, the strip encoder's
+\ through rs_putk): pixels X .. Y (X <= Y) of the row (r_rowp: RZ_Y, RZ_PA,
+\ RZ_PB set). It is r_sw with each end's byte ANDed with its mask's
+\ complement (r_lk4, r_rk4, in the bank's low pass) rather than taken
+\ through EOR, AND and EOR with RZ_COL, and A = 0 for the whole bytes; a
+\ span across the halves is r_sw's with A = 0. Clobbers A, X, Y, RZ_SA,
+\ RZ_SA+1, RZ_PP+1, RZ_T7 (and RZ_COL only through r_sw). It is in the
+\ bank's free bytes before the disc part's tables (GAP7%), which the escape
+\ pod, the bulbs and SIGHT gave it: the renderer's window has no room
+
+rk_pa = &10 : rk_pp = &14 : rk_sa = &18 : rk_t7 = &27   \ (RZ_PA, RZ_PP, RZ_SA,
+                        \ RZ_T7, by number: the gap is assembled before the
+                        \ window, which names them, and their zero page
+                        \ addressing must be known on the first pass)
+
+.rs_putk                  \ rs_put in black: the strip noted (as rs_put notes
+  CPX r_wmin              \ it), then r_swk
+  BCS P%+5
+  STX r_wmin
+  STY r_wmax
+
+.r_swk
+  STY rk_sa
+  LDA rk_pa+1             \ the half's page: RZ_PA's, or RZ_PB's for X >= 128
+  CPX #&80
+  ADC #0
+  STA rk_pp+1
+  TXA                     \ Y = the first byte's offset
+  ASL A
+  AND #&F8
+  TAY
+  TXA
+  EOR rk_sa
+  BMI rkr                 \ X in columns 0..31, the end in 32..63: r_sw
+  CMP #4
+  BCC rk1                 \ one byte
+  LDA rk_sa               \ RZ_SA+1 = 4 * the last byte's column
+  AND #&7C
+  STA rk_sa+1
+  TXA                     \ the first byte
+  AND #3
+  TAX
+  LDA (rk_pp),Y
+  AND r_lk4,X
+  STA (rk_pp),Y
+  TYA                     \ the whole bytes between: none or one in line
+  LSR A                   \ (C = 0)
+  ADC #8                  \ (4 * (the first column + 2))
+  CMP rk_sa+1
+  BCS rsm
+  SBC #LO(3 - r_run)      \ (C = 0: 4 * (the first column + 1) + LO(r_run))
+  STA rjr+1
+  LDX rk_sa+1             \ the RTS over the last byte's column's store, as
+  LDA #&60                \ r_sw plants it
+  STA r_run+2,X
+  LDA #0
+.rjr
+  JSR r_run + 4           \ (patched; leaves Y at the last byte)
+  LDA #&91                \ (STA (RZ_PP),Y put back)
+  STA r_run+2,X
+.rls
+  LDA rk_sa               \ the last byte
+  AND #3
+  TAX
+  LDA (rk_pp),Y
+  AND r_rk4,X
+  STA (rk_pp),Y
+  RTS
+.rsm                      \ (C = 1)
+  BNE rk0                 \ no whole byte
+  TYA                     \ one
+  ADC #7
+  TAY
+  LDA #0
+  STA (rk_pp),Y
+  SEC
+.rk0
+  TYA
+  ADC #7
+  TAY
+  BCC rls                 \ (always)
+
+.rk1                      \ one byte: both masks' complements
+  TXA
+  AND #3
+  TAX
+  LDA r_lk4,X
+  STA rk_t7
+  LDA rk_sa
+  AND #3
+  TAX
+  LDA r_rk4,X
+  ORA rk_t7
+  AND (rk_pp),Y
+  STA (rk_pp),Y
+  RTS
+
+.rkr                      \ X as it came, Y from RZ_SA
+  LDY rk_sa
+  LDA #0
+  JMP r_sw
+
+ ASSERT rk_pa = RZ_PA AND rk_pp = RZ_PP AND rk_sa = RZ_SA AND rk_t7 = RZ_T7
+
+\       Area: bank 7 low
+
+\ (r_swk's masks, after the disc part's tables: the gap has no room for them)
+
+.r_rk4  EQUB &77, &33, &11      \ r_rm4's complements (its last, &00, is r_lk4's first)
+.r_lk4  EQUB &00, &88, &CC, &EE \ r_lm4's complements
