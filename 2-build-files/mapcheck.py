@@ -109,7 +109,7 @@ order("main RAM", [
     ("the circle engine's variables (main low)", C["PFVA_P"], FL.get("PFVA_END%", C["PFVA_P"])),
     ("the glue", C["GLUE_P"], LD["GLUE_END"]),
     ("the circle engine's table (main)", LD["pcb_o"], LD["pcb_o"] + 5),
-    ("SNE, ACT", 0x07C0, 0x0800),
+    ("SNE, UNIV", 0x07C0, 0x0800),
     ("CATD", LD["CATD"], 0x0D9E),
     ("buffer 0", C["BUF0"], C["SCREEN_P"]),
     ("buffer 1", C["SCREEN_P"], C["PANEL_P"]),

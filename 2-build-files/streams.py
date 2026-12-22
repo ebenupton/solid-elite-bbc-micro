@@ -110,7 +110,7 @@
 # are split by area too: its blocks tagged "Area: cold" (the recursive token
 # table QQ18 and the macros that build it) are assembled into each program's
 # cold pass (3-assembled-output/elite-tokens-cold.asm), and those tagged
-# "Area: resident" (the sine and arctan tables SNE and ACT, which stay at
+# "Area: resident" (the sine table SNE and the flight code's UNIV, at
 # &07C0) into the loader's resident block (elite-tokens-resident.asm). Its
 # untagged blocks (the original file's configuration and SAVE) are not part
 # of the port's build.

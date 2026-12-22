@@ -18,7 +18,8 @@
 \     home bank in and go on through its S% table, as the original's vectors
 \     went through S% at &11E3;
 \
-\ then, at &07C0, the sine and arctan tables SNE and ACT, as in the original
+\ then, at &07C0, the sine table SNE, as in the original, and at &07E0, where
+\ its arctan table ACT was (nothing reads it), the flight code's table UNIV
 \ (elite-text-tokens.asm's blocks tagged resident).
 \
 \ ******************************************************************************
@@ -823,12 +824,13 @@ pcbuf = PCBUF           \ PCLI: the command (elite-map.asm)
 
 \ ******************************************************************************
 \
-\ The sine and arctan tables, SNE and ACT, at &07C0 and &07E0 as in the
-\ original (elite-text-tokens.asm's blocks tagged resident)
+\ The sine table SNE at &07C0, as in the original, and the flight code's UNIV
+\ at &07E0, where the original's arctan table ACT was (elite-text-tokens.asm's
+\ blocks tagged resident)
 \
 \ ******************************************************************************
 
- PRINT "Resident block A: &0400-", ~P%-1, ", free ", PFVA%-P%, " (then the circle engine's variables, the renderer's glue, SNE and ACT)"
+ PRINT "Resident block A: &0400-", ~P%-1, ", free ", PFVA%-P%, " (then the circle engine's variables, the renderer's glue, SNE and UNIV)"
  ASSERT P% <= PFVA% AND PROGM_END% > PROGM%
 
 \ ******************************************************************************
@@ -855,4 +857,4 @@ pcbuf = PCBUF           \ PCLI: the command (elite-map.asm)
 
  INCLUDE "3-assembled-output/elite-tokens-resident.asm"
 
- ASSERT SNE = &07C0 AND ACT = &07E0 AND P% = &0800
+ ASSERT SNE = &07C0 AND UNIV = &07E0 AND P% = &0800

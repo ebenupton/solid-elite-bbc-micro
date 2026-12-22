@@ -6,7 +6,7 @@
 | main RAM | `&0400-&06EA` | resident block A (`elite-resident.asm`): `BANKS`, the far calls, `PCLI` with `dfsin`, `dfsout`, `pload`, `WRCHR`, `BRKR`, the last saved commander and the break handler, `IRQG` | 747 | 0 |
 | main RAM | `&06EB-&0723` | the circle engine's variables (main low: `gfx-merid.asm`) | 57 | 0 |
 | main RAM | `&0724-&07BF` | the glue: the trampolines into bank 5, `GCALL`; then `pcb_o`, the circle engine's table that banks 4 and 6 read (main: `gfx-merid.asm`) | 155 | 1 |
-| main RAM | `&07C0-&07FF` | `SNE`, `ACT` | 64 | 0 |
+| main RAM | `&07C0-&07FF` | `SNE`, `UNIV` | 64 | 0 |
 | main RAM | `&0880-&08BF` | `QQ16` | 64 | 0 |
 | main RAM | `&0900-&0CFF` | `K%` and the line heaps (the loader's `LOAD` at `&0B00` before the game) | 1024 | 0 |
 | main RAM | `&0D7A-&0D9D` | `CATD` | 36 | 0 |
@@ -27,15 +27,15 @@
 | bank 4 (flight) | `&8000-&A8A5` | `S%` and the hot pass | 10406 | 0 |
 | bank 4 (flight) | `&A8A6-&B2FF` | the planet's surface (bank 4 passes: `PF_HOOK`, `pc_circ`) | 2650 | 0 |
 | bank 4 (flight) | `&B300-&BBA1` | the blueprint set (`D.MOx`), its normals and `FC_NORMTAB` (the image holds the main RAM part's image here) | 2210 | 0 |
-| bank 4 (flight) | `&BBA2-&BBFF` | the hot pass's container at bank 4's top (`hot4`: every blueprint file carries its bytes, as a set's load writes the slot's whole pages) | 94 | 0 |
+| bank 4 (flight) | `&BBA2-&BBFF` | the hot pass's container at bank 4's top (`hot4`: every blueprint file carries its bytes, as a set's load writes the slot's whole pages) | 60 | 34 |
 | bank 4 (flight) | `&BC00-&BFFF` | the quarter squares `QSL`, `QSH` (made by the loader) | 1024 | 0 |
 | bank 4 (docked) | `&8000-&AE0F` | `S%` and the hot pass | 8774 | 3018 |
 | bank 4 (docked) | `&AE10-&B2FF` | the main RAM part's image | 1264 | 0 |
 | bank 4 (docked) | `&B300-&BBA1` | the docked code's blueprints, their normals and `FC_NORMTAB` | 2144 | 66 |
 | bank 4 (docked) | `&BBA2-&BBFF` | (free) | 0 | 94 |
 | bank 4 (docked) | `&BC00-&BFFF` | the quarter squares `QSL`, `QSH` (made by the loader) | 1024 | 0 |
-| bank 7 (flight) | `&8000-&89B9` | the cold pass, `QQ18` | 2490 | 0 |
-| bank 7 (flight) | `&89BA-&8DFF` | the overlay region (`D.OV1` 1071 bytes, `D.OV2` 793), then the bank's free bytes, before the disc part's tables at their fixed place (`DISC7%`) | 1071 | 23 |
+| bank 7 (flight) | `&8000-&89A8` | the cold pass, `QQ18` | 2473 | 0 |
+| bank 7 (flight) | `&89A9-&8DFF` | the overlay region (`D.OV1` 1071 bytes, `D.OV2` 793), then the bank's free bytes, before the disc part's tables at their fixed place (`DISC7%`) | 1071 | 40 |
 | bank 7 (flight) | `&8E00-&95B8` | the frame layer's disc part's tables, page aligned (`gfx-frame.asm`'s bank 7 low pass: the discs' half-widths `F_HW`, `F_HW2`, their rows `R_NDISCL` to `R_NDX3`, the planet's records kept), then free bytes before the renderer's window at its fixed place (`WIN7FIX%`) | 1968 | 9 |
 | bank 7 (flight) | `&95B9-&B3F0` | the renderer's window (bank 7 passes: the disc layer's painter with its strips, the second disc, their operands' patch, then the frame layer's disc part, `gfx-frame.asm`'s and `gfx-merid.asm`'s, which makes the rows) | 7733 | 3 |
 | bank 7 (flight) | `&B3F1-&B3FF` | the disc part's entries (`DPENT%`), which the frame layer calls through `farC` | 15 | 0 |
@@ -49,7 +49,7 @@
 | bank 5 | `&B08F-&B3FF` | the room below the per-x tables: `R_LINE`'s cold part, the private state, `R_RESETBUF`, `r_wq`, `R_MARKBOX`, `pf_tilt`; at the top, the cold 5 pass's place `C5GAP%` (48 bytes) | 878 | 3 |
 | bank 5 | `&B400-&BE57` | the per-x tables, the row pages, the stars, `r_setup`, the repair, `R_GETW`, `r_pclip`, `r_pset`, `R_SPAN`, `R_DOT`, `R_MARKDIRTY`, `R_INIT` | 2648 | 0 |
 | bank 5 | `&BE58-&BFFF` | `RJT`, the jump table; at the top, the cold 5 pass's place `C5HI%` (318 bytes) | 309 | 115 |
-| bank 6 | `&8000-&995A` | the flight code's cold 6 pass (`Area: cold 6`: `elite-flight-c6.asm`, `C6.bin`; the room `C6SZ`) | 6491 | 0 |
+| bank 6 | `&8000-&995A` | the flight code's cold 6 pass (`Area: cold 6`: `elite-flight-c6.asm`, `C6.bin`; the room `C6SZ`) | 6447 | 44 |
 | bank 6 | `&995B-&B395` | the frame layer's code (bank 6 passes) | 6715 | 0 |
 | bank 6 | `&B396-&B6B3` | the faces' and the lighting's tables | 798 | 0 |
 | bank 6 | `&B6B4-&B6BD` | (free: the state that follows is placed as high as it goes) | 0 | 10 |
@@ -58,4 +58,4 @@
 | bank 6 | `&BC71-&BFBF` | `FCSLOT`: the face lists of the set loaded | 847 | 0 |
 | bank 6 | `&BFC0-&BFFF` | `FJT`, the dispatcher; in the last 12 bytes the hangar's background's jumps into the bank (`FHV%`) | 58 | 6 |
 
-Free, by place: main RAM 4, main RAM (flight) 0, main RAM (docked) 1047, bank 4 (flight) 0, bank 4 (docked) 3178, bank 7 (flight) 35, bank 7 (docked) 4968, bank 5 203, bank 6 47.
+Free, by place: main RAM 4, main RAM (flight) 0, main RAM (docked) 1047, bank 4 (flight) 34, bank 4 (docked) 3178, bank 7 (flight) 52, bank 7 (docked) 4968, bank 5 203, bank 6 91.

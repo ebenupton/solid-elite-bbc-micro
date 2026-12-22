@@ -154,8 +154,10 @@
  SNE = &07C0            \ The address of the sine lookup table, as set in
                         \ elite-loader3.asm
 
- ACT = &07E0            \ The address of the arctan lookup table, as set in
-                        \ elite-loader3.asm
+ UNIV = &07E0           \ Port: the table of pointers to the ship data blocks,
+                        \ in the resident block where the original's arctan
+                        \ table ACT was (elite-text-tokens.asm): nothing reads
+                        \ ACT, as ARCTAN is not run
 
  QQ16 = &0880           \ The address of the two-letter text token table in the
                         \ flight code (this gets populated by the docked code at
@@ -4115,8 +4117,11 @@ ENDIF
                         \ different place each time, so the beams still flicker
                         \ around the screen
 
- JSR LASLI2             \ Redraw the existing laser lines, which has the effect
-                        \ of removing them from the screen
+                        \ Port: the original called LASLI2 here, to redraw the
+                        \ existing laser lines, which removes them from the
+                        \ screen. The renderer draws the beams in each frame
+                        \ (GLASV), so there are none to remove, and LASLI2,
+                        \ which drew nothing, is gone (see LASLI)
 
  LDA #0                 \ Set LAS2 to 0 so if this is a pulse laser, it will
  STA LAS2               \ skip over the above until the next pulse (this has no
@@ -4265,13 +4270,11 @@ ENDIF
 \
 \ ******************************************************************************
 
-.UNIV
+                        \ Port: the table is in the resident block, at &07E0,
+                        \ where the original's arctan table was
+                        \ (elite-text-tokens.asm): 26 bytes of the hot pass
 
- FOR I%, 0, NOSH
-
-  EQUW K% + I% * NI%    \ Address of block no. I%, of size NI%, in workspace K%
-
- NEXT
+ ASSERT K% = &0900 AND NI% = 37 AND NOSH = 12
 
 \ ******************************************************************************
 \
@@ -15398,10 +15401,6 @@ ENDMACRO
 \
 \ Other entry points:
 \
-\   LASLI2              Just draw the current laser lines without moving the
-\                       centre point, draining energy or heating up. This has
-\                       the effect of removing the lines from the screen
-\
 \   LASLI-1             Contains an RTS
 \
 \ ******************************************************************************
@@ -15434,7 +15433,7 @@ ENDMACRO
  JSR DENGY              \ Call DENGY to deplete our energy banks by 1
 
  JSR RECM               \ Port: in record mode, the renderer draws the beams
- BNE LASLI2             \ in this iteration's frame (from LASX and LASY)
+ BNE lasr               \ in this iteration's frame (from LASX and LASY)
  LDA #&FF
  STA GLASV
 
@@ -15442,57 +15441,15 @@ ENDMACRO
 
  RTS
 
-.LASLI2
-
- JSR RECM               \ Port: in record mode there are no beams on the screen
- BEQ lasr               \ to remove
-
- LDA QQ11               \ If this is not a space view (i.e. QQ11 is non-zero)
- BNE lasr               \ then jump to MA9 to return from the main flight loop
-                        \ (Port: as lasr is an RTS; the original's LASLI-1 is
-                        \ ARCTAN's last, which the port does not run)
-
- LDA #32                \ Set A = 32 and Y = 224 for the first set of laser
- LDY #224               \ lines (the wider pair of lines)
-
- JSR las                \ Call las below to draw the first set of laser lines
-
- LDA #48                \ Fall through into las with A = 48 and Y = 208 to draw
- LDY #208               \ a second set of lines (the narrower pair)
-
-                        \ The following routine draws two laser lines, one from
-                        \ the centre point down to point A on the bottom row,
-                        \ and the other from the centre point down to point Y
-                        \ on the bottom row. We therefore get lines from the
-                        \ centre point to points 32, 48, 208 and 224 along the
-                        \ bottom row, giving us the triangular laser effect
-                        \ we're after
-
-.las
-
- STA X2                 \ Set X2 = A
-
- JSR lasl               \ Port: draw a line from the random centre point we
-                        \ set above to (A, 191), by lasl (LOIN keeps Y)
-
- STY X2                 \ Set X2 = Y, and fall through into lasl to draw a line
-                        \ from the centre point to (Y, 191), returning from the
-                        \ subroutine using a tail call
-
-.lasl
-
- LDA LASX               \ Set (X1, Y1) to the random centre point we set above
- STA X1
- LDA LASY
- STA Y1
-
- LDA #2*Y-1             \ Set Y2 = 2 * #Y - 1. The constant #Y is 96, the
- STA Y2                 \ y-coordinate of the mid-point of the space view, so
-                        \ this sets Y2 to 191, the y-coordinate of the bottom
-                        \ pixel row of the space view
-
- JMP LOIN               \ Draw a line from (X1, Y1) to (X2, Y2), and return
-                        \ from the subroutine using a tail call
+                        \ Port: LASLI2, the original's drawing of the laser
+                        \ lines (and its subroutines las and lasl), is gone.
+                        \ LASLI runs only in a space view (the main loop's
+                        \ part 3 fires only with QQ11 = 0) and never inside
+                        \ HFS1, the only place where GFORCE is non-zero, so it
+                        \ always records; and the main loop's LASLI2, which
+                        \ removed the lines by drawing them again, returned
+                        \ at once in record mode and for QQ11 non-zero, so its
+                        \ call is gone too (the BBC Master port's M2)
 
 \ ******************************************************************************
 \
@@ -37011,31 +36968,15 @@ LIGHT_SUN = TRUE
  STA QQ19+1             \ screen, minus 24 (because TT15 will add 24 to the
                         \ coordinate when it draws the crosshairs)
 
- LDA QQ11               \ Port: in record mode the renderer draws the sights in
- ORA GFORCE             \ each frame while GSIGHT is non-zero (TTX66 clears
- BNE sgd                \ it): set it to the laser power, and return with
- STX GSIGHT             \ QQ19 as TT15 leaves it after the second crosshairs
- LDA #10
- STA QQ19+2
- LDA #24
- STA QQ19+5
- RTS
-
-.sgd
-
- LDA #20                \ Set QQ19+2 to size 20 for the crosshairs size (Port:
-                        \ in TT15A)
-
- JSR TT15A              \ Call TT15 to draw crosshairs of size 20 just to the
-                        \ left of the middle of the screen
-
- LDA #10                \ Set QQ19+2 to size 10 for the crosshairs size (Port:
-                        \ in TT15A)
-
- JMP TT15A              \ Call TT15 to draw crosshairs of size 10 at the same
-                        \ location, which will remove the centre part from the
-                        \ laser crosshairs, leaving a gap in the middle, and
-                        \ return from the subroutine using a tail call
+ STX GSIGHT             \ Port: the renderer draws the sights in each frame
+ LDA #10                \ while GSIGHT is non-zero (TTX66 clears it): set it to
+ STA QQ19+2             \ the laser power, and return with QQ19 as TT15 left it
+ LDA #24                \ after the second crosshairs. SIGHT runs only after
+ STA QQ19+5             \ TT66 with a space view (QQ11 = 0) and never inside
+ RTS                    \ HFS1 (GFORCE = 0), so it always records, and the
+                        \ original's two calls of TT15, which drew the
+                        \ crosshairs outside record mode, are gone (the BBC
+                        \ Master port's M4)
 
 \ ******************************************************************************
 \
