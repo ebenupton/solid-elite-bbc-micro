@@ -22343,11 +22343,15 @@ ENDMACRO
                         \ we want to draw to
 
  LDX #LO(ECBT)          \ Set (Y X) to point to the character definition in
-                        \ ECBT (we set Y below with the jump to BULB-2, which
-                        \ writes the high byte of SPBT into Y
+ LDY #HI(ECBT)          \ ECBT
+                        \
+                        \ Port: the original jumps to BULB-2 instead, which
+                        \ sets Y to the high byte of SPBT, as ECBT and SPBT
+                        \ are in one page there; the cold 5 pass is flowed
+                        \ into pieces, which can put them in different pages
 
- BNE BULB-2             \ Jump down to BULB-2 (this BNE is effectively a JMP as
-                        \ A will never be zero)
+ BNE BULB               \ Jump to BULB (this BNE is effectively a JMP as the
+                        \ high byte of ECBT is never zero)
 
 \ ******************************************************************************
 \
@@ -22437,7 +22441,7 @@ ENDMACRO
 \       Type: Variable
 \   Category: Dashboard
 \    Summary: The character bitmap for the E.C.M. indicator bulb
-\       Area: cold 5
+\       Area: cold 5, runs on
 \
 \ ------------------------------------------------------------------------------
 \
@@ -22446,6 +22450,9 @@ ENDMACRO
 \
 \ The E.C.M. indicator uses the first 5 rows of the space station's "S" bulb
 \ below, as the bottom 5 rows of the "E" match the top 5 rows of the "S".
+\
+\ Port: so SPBT must follow ECBT ("runs on": the cold 5 pass is flowed into
+\ pieces, and the two were once put in different pieces).
 \
 \ Each pixel is in mode 5 colour 2 (%10), which is yellow/white.
 \

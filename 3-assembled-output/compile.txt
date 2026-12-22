@@ -10620,7 +10620,7 @@ TVT1code = &2E07
 TVT1 = &1100 
 NA% = &648 
 CHK2 = &69A 
-streams (place): flight: 451 blocks (low 4, hot 173, cold 40, blueprints 0, none 16), 33 hot units, stubs 6 into the cold pass, 226 out of it, 13 direct; hot &8000-&A8A3: 38 units, 10404 bytes, 0 free; hotm &79C9-&7DFF: 18 units, 1079 bytes, 0 free; hotx &7E00-&7E5F: 5 units, 96 bytes, 0 free; hot4 &BB42-&BBFF: 20 units, 186 bytes, 4 free; c5 (the tails C5TAILS, 65 bytes each, the tails' ends C5PTAILS and the places C5LO%, C5GAP%, C5HI%): 33 units and 27 stubs, 1313 bytes, 52 free; docked: 436 blocks (low 3, hot 213, cold 176, blueprints 12, none 6), 111 hot units, stubs 40 into the cold pass, 43 out of it, 4 direct; hot &8000-&AE0F: 111 units, 8777 bytes, 3015 free; hotm &7997-&7DFF: 0 units, 0 bytes, 1129 free; hotx &7E00-&7E5F: 0 units, 0 bytes, 96 free; hot4 &BC00-&BBFF: 0 units, 0 bytes, 0 free; tokens: cold 5, resident 2; renderer: 19 files, 39 passes
+streams (place): flight: 451 blocks (low 4, hot 173, cold 40, blueprints 0, none 16), 32 hot units, stubs 6 into the cold pass, 226 out of it, 13 direct; hot &8000-&A8A3: 38 units, 10404 bytes, 0 free; hotm &79C9-&7DFF: 18 units, 1079 bytes, 0 free; hotx &7E00-&7E5F: 5 units, 96 bytes, 0 free; hot4 &BB42-&BBFF: 20 units, 186 bytes, 4 free; c5 (the tails C5TAILS, 65 bytes each, the tails' ends C5PTAILS and the places C5LO%, C5GAP%, C5HI%): 32 units and 27 stubs, 1315 bytes, 50 free; docked: 436 blocks (low 3, hot 213, cold 176, blueprints 12, none 6), 111 hot units, stubs 40 into the cold pass, 43 out of it, 4 direct; hot &8000-&AE0F: 111 units, 8777 bytes, 3015 free; hotm &7997-&7DFF: 0 units, 0 bytes, 1129 free; hotx &7E00-&7E5F: 0 units, 0 bytes, 96 free; hot4 &BC00-&BBFF: 0 units, 0 bytes, 0 free; tokens: cold 5, resident 2; renderer: 19 files, 39 passes
 .ZP
      0000
 .RAND
@@ -14592,7 +14592,7 @@ End macro QSMUL
      94ED   60         RTS
 .ping
      94EE   20 1B 04   JSR &041B
-     94F1   F3 80
+     94F1   EB 93
 .KS4
      94F3   20 12 04   JSR &0412
      94F6   5C 91
@@ -19704,7 +19704,7 @@ Saving file '3-assembled-output/D.CODEM.bin'
      8326   D0 90
 .xs5_THERE
      8328   20 1B 04   JSR &041B
-     832B   E9 93
+     832B   EA A7
 .xs_RESET
      832D   20 12 04   JSR &0412
      8330   D7 91
@@ -19725,7 +19725,7 @@ Saving file '3-assembled-output/D.CODEM.bin'
      8349   F6 95
 .xs5_BAD
      834B   20 1B 04   JSR &041B
-     834E   F3 81
+     834E   F3 80
 .xh_DPLT
      8350   20 24 04   JSR &0424
      8353   A9 BB
@@ -29739,7 +29739,7 @@ Saving file '3-assembled-output/D.CODEC.bin'
      8B78   60         RTS
 .x6x_SFS2
      8B79   20 1B 04   JSR &041B
-     8B7C   F3 85
+     8B7C   F7 93
 .x6_SQUA
      8B7E   20 24 04   JSR &0424
      8B81   FF 8E
@@ -30301,7 +30301,7 @@ S.ELTC &8A77  &8BF0  &8000  &8A77
      8F5F   A6 92
 .x6x_NwS1
      8F61   20 1B 04   JSR &041B
-     8F64   F3 86
+     8F64   F3 85
 .ABORT_6
      8F66   A2 FF      LDX #&FF
 .ABORT2_6
@@ -30315,7 +30315,7 @@ S.ELTC &8A77  &8BF0  &8000  &8A77
      8F77   BF 93
 .x6x_SPBLB
      8F79   20 1B 04   JSR &041B
-     8F7C   CD 93
+     8F7C   CF 93
 .x6x_MSBAR
      8F7E   20 1B 04   JSR &041B
      8F81   E5 95
@@ -30651,7 +30651,7 @@ S.ELTC &8A77  &8BF0  &8000  &8A77
      91CF   4C 9C 91   JMP &919C
 .x6x_THERE
      91D2   20 1B 04   JSR &041B
-     91D5   E9 93
+     91D5   EA A7
 .RESET_6
      91D7   20 38 93   JSR &9338
      91DA   A2 08      LDX #&08
@@ -30827,7 +30827,7 @@ S.ELTC &8A77  &8BF0  &8000  &8A77
      932C   7F 96
 .x6x_BAD
      932E   20 1B 04   JSR &041B
-     9331   F3 81
+     9331   F3 80
 .x6_MAS4
      9333   20 24 04   JSR &0424
      9336   A2 BB
@@ -31761,28 +31761,28 @@ Saving file '3-assembled-output/C6.bin'
      B3ED   D0 E4      BNE &B3D3
      B3EF   60         RTS
 .x5_m
-     89F3   20 24 04   JSR &0424
-     89F6   03 7E
+     8FF8   20 24 04   JSR &0424
+     8FFB   03 7E
 .x5_MAS2
-     89F8   20 24 04   JSR &0424
-     89FB   05 7E
+     86F3   20 24 04   JSR &0424
+     86F6   05 7E
 .TAS4_5
      96BF   BE 25 09   LDX &0925,Y
      96C2   86 81      STX &81
      96C4   A5 34      LDA &34
-     96C6   20 F4 A7   JSR &A7F4
+     96C6   20 F8 89   JSR &89F8
      96C9   BE 27 09   LDX &0927,Y
      96CC   86 81      STX &81
      96CE   A5 35      LDA &35
-     96D0   20 F9 A7   JSR &A7F9
+     96D0   20 F0 B3   JSR &B3F0
      96D3   85 83      STA &83
      96D5   86 82      STX &82
      96D7   BE 29 09   LDX &0929,Y
      96DA   86 81      STX &81
      96DC   A5 36      LDA &36
-     96DE   4C F9 A7   JMP &A7F9
+     96DE   4C F0 B3   JMP &B3F0
 .FRS1_5
-     95BF   20 B9 BF   JSR &BFB9
+     95BF   20 BE BF   JSR &BFBE
      95C2   A9 1C      LDA #&1C
      95C4   85 49      STA &49
      95C6   4A         LSR A
@@ -31802,7 +31802,7 @@ Saving file '3-assembled-output/C6.bin'
      95DE   2A         ROL A
      95DF   85 61      STA &61
      95E1   8A         TXA
-     95E2   4C AF BF   JMP &BFAF
+     95E2   4C B4 BF   JMP &BFB4
 .ANGRY_5
      88BF   C9 02      CMP #&02
      88C1   F0 2F      BEQ &88F2
@@ -31837,26 +31837,26 @@ Saving file '3-assembled-output/C6.bin'
      88F7   8D 49 09   STA &0949
      88FA   60         RTS
 .SFS2_5
-     85F3   0A         ASL A
-     85F4   85 82      STA &82
-     85F6   A9 00      LDA #&00
-     85F8   6A         ROR A
-     85F9   4C E1 BF   JMP &BFE1
+     93F7   0A         ASL A
+     93F8   85 82      STA &82
+     93FA   A9 00      LDA #&00
+     93FC   6A         ROR A
+     93FD   4C E6 BF   JMP &BFE6
 .x5_MULTU
-     A7EA   20 24 04   JSR &0424
-     A7ED   14 8F
+     86F8   20 24 04   JSR &0424
+     86FB   14 8F
 .x5_FMLTU
-     A7EF   20 24 04   JSR &0424
-     A7F2   6D 8F
+     89F3   20 24 04   JSR &0424
+     89F6   6D 8F
 .x5_MULT12
-     A7F4   20 24 04   JSR &0424
-     A7F7   5F BB
+     89F8   20 24 04   JSR &0424
+     89FB   5F BB
 .x5_MAD
-     A7F9   20 24 04   JSR &0424
-     A7FC   80 90
-.x5_ADD
      B3F0   20 24 04   JSR &0424
-     B3F3   BA 90
+     B3F3   80 90
+.x5_ADD
+     B3F5   20 24 04   JSR &0424
+     B3F8   BA 90
 .tnpr1_5
      97BF   8D AD 03   STA &03AD
      97C2   A9 01      LDA #&01
@@ -31879,8 +31879,8 @@ Saving file '3-assembled-output/C6.bin'
      97DF   68         PLA
      97E0   60         RTS
 .x5c_TT54
-     B3F5   20 09 04   JSR &0409
-     B3F8   B0 80
+     B3FA   20 09 04   JSR &0409
+     B3FD   B0 80
 .TT146_5
      A7C9   AD BF 03   LDA &03BF
      A7CC   0D C0 03   ORA &03C0
@@ -31889,18 +31889,18 @@ Saving file '3-assembled-output/C6.bin'
      A7D3   60         RTS
 .TT63_5
      A7D4   A9 BF      LDA #&BF
-     A7D6   20 A5 BF   JSR &BFA5
+     A7D6   20 AA BF   JSR &BFAA
      A7D9   AE BF 03   LDX &03BF
      A7DC   AC C0 03   LDY &03C0
      A7DF   38         SEC
-     A7E0   20 A0 BF   JSR &BFA0
+     A7E0   20 A5 BF   JSR &BFA5
      A7E3   A9 C3      LDA #&C3
 .x5c_TT60
      A7E5   20 09 04   JSR &0409
      A7E8   DC 80
 .x5c_TT67
-     B3FA   20 09 04   JSR &0409
-     B3FD   E5 80
+     BFA0   20 09 04   JSR &0409
+     BFA3   E5 80
 .TT24_5
      BEC2   A5 6D      LDA &6D
      BEC4   29 07      AND #&07
@@ -31940,10 +31940,10 @@ Saving file '3-assembled-output/C6.bin'
      BF08   AD B9 03   LDA &03B9
      BF0B   69 03      ADC #&03
      BF0D   85 81      STA &81
-     BF0F   20 EA A7   JSR &A7EA
+     BF0F   20 F8 86   JSR &86F8
      BF12   AD BB 03   LDA &03BB
      BF15   85 81      STA &81
-     BF17   20 EA A7   JSR &A7EA
+     BF17   20 F8 86   JSR &86F8
      BF1A   06 1B      ASL &1B
      BF1C   2A         ROL A
      BF1D   06 1B      ASL &1B
@@ -31955,8 +31955,8 @@ Saving file '3-assembled-output/C6.bin'
      BF28   8D BD 03   STA &03BD
      BF2B   60         RTS
 .x5c_pr5
-     BFA0   20 09 04   JSR &0409
-     BFA3   99 81
+     BFA5   20 09 04   JSR &0409
+     BFA8   99 81
 .var_5
      94E7   A5 74      LDA &74
      94E9   29 1F      AND #&1F
@@ -31978,9 +31978,9 @@ Saving file '3-assembled-output/C6.bin'
      92F0   A9 FF      LDA #&FF
      92F2   85 66      STA &66
      92F4   A9 1D      LDA #&1D
-     92F6   20 AF BF   JSR &BFAF
+     92F6   20 B4 BF   JSR &BFB4
      92F9   A9 1E      LDA #&1E
-     92FB   4C AF BF   JMP &BFAF
+     92FB   4C B4 BF   JMP &BFB4
 .cpl_5
      92BF   A2 05      LDX #&05
 .TT53_5
@@ -31998,8 +31998,8 @@ Saving file '3-assembled-output/C6.bin'
      92D3   29 1F      AND #&1F
      92D5   F0 05      BEQ &92DC
      92D7   09 80      ORA #&80
-     92D9   20 AA BF   JSR &BFAA
-     92DC   20 F5 B3   JSR &B3F5
+     92D9   20 AF BF   JSR &BFAF
+     92DC   20 FA B3   JSR &B3FA
      92DF   C6 D1      DEC &D1
      92E1   10 EE      BPL &92D1
      92E3   A2 05      LDX #&05
@@ -32010,11 +32010,11 @@ Saving file '3-assembled-output/C6.bin'
      92EA   10 F9      BPL &92E5
      92EC   60         RTS
 .x5c_TT68
-     BFA5   20 09 04   JSR &0409
-     BFA8   32 82
-.x5c_TT27
      BFAA   20 09 04   JSR &0409
-     BFAD   37 82
+     BFAD   32 82
+.x5c_TT27
+     BFAF   20 09 04   JSR &0409
+     BFB2   37 82
 .DET1_5
      83F3   8A         TXA
      83F4   38         SEC
@@ -32029,7 +32029,7 @@ Saving file '3-assembled-output/C6.bin'
      91F5   95 D2      STA &D2,X
      91F7   CA         DEX
      91F8   10 F8      BPL &91F2
-     91FA   4C C8 BF   JMP &BFC8
+     91FA   4C CD BF   JMP &BFCD
 .OOPS_5
      8ABF   85 D1      STA &D1
      8AC1   A2 00      LDX #&00
@@ -32057,59 +32057,60 @@ Saving file '3-assembled-output/C6.bin'
      8AEA   8D A7 03   STA &03A7
      8AED   F0 02      BEQ &8AF1
      8AEF   B0 03      BCS &8AF4
-     8AF1   4C C3 BF   JMP &BFC3
-     8AF4   20 CD BF   JSR &BFCD
-     8AF7   4C D7 BF   JMP &BFD7
+     8AF1   4C C8 BF   JMP &BFC8
+     8AF4   20 D2 BF   JSR &BFD2
+     8AF7   4C DC BF   JMP &BFDC
 .x5_NWSHP
-     BFAF   20 24 04   JSR &0424
-     BFB2   A6 92
+     BFB4   20 24 04   JSR &0424
+     BFB7   A6 92
 .NwS1_5
-     86F3   B5 46      LDA &46,X
-     86F5   49 80      EOR #&80
-     86F7   95 46      STA &46,X
-     86F9   E8         INX
-     86FA   E8         INX
-     86FB   60         RTS
+     85F3   B5 46      LDA &46,X
+     85F5   49 80      EOR #&80
+     85F7   95 46      STA &46,X
+     85F9   E8         INX
+     85FA   E8         INX
+     85FB   60         RTS
 .ECBLB2_5
      93BF   A9 20      LDA #&20
      93C1   85 30      STA &30
      93C3   0A         ASL A
-     93C4   20 D2 BF   JSR &BFD2
+     93C4   20 D7 BF   JSR &BFD7
 .ECBLB_5
      93C7   A9 38      LDA #&38
-     93C9   A2 FD      LDX #&FD
-     93CB   D0 04      BNE &93D1
+     93C9   A2 F3      LDX #&F3
+     93CB   A0 81      LDY #&81
+     93CD   D0 06      BNE &93D5
 .SPBLB_5
-     93CD   A9 C0      LDA #&C0
-     93CF   A2 F8      LDX #&F8
-     93D1   A0 8F      LDY #&8F
+     93CF   A9 C0      LDA #&C0
+     93D1   A2 F6      LDX #&F6
+     93D3   A0 81      LDY #&81
 .BULB_5
-     93D3   85 07      STA &07
-     93D5   86 1C      STX &1C
-     93D7   84 1D      STY &1D
-     93D9   A9 75      LDA #&75
-     93DB   85 08      STA &08
-     93DD   A0 07      LDY #&07
+     93D5   85 07      STA &07
+     93D7   86 1C      STX &1C
+     93D9   84 1D      STY &1D
+     93DB   A9 75      LDA #&75
+     93DD   85 08      STA &08
+     93DF   A0 07      LDY #&07
 .BUL1_5
-     93DF   B1 1C      LDA (&1C),Y
-     93E1   51 07      EOR (&07),Y
-     93E3   91 07      STA (&07),Y
-     93E5   88         DEY
-     93E6   10 F7      BPL &93DF
-     93E8   60         RTS
+     93E1   B1 1C      LDA (&1C),Y
+     93E3   51 07      EOR (&07),Y
+     93E5   91 07      STA (&07),Y
+     93E7   88         DEY
+     93E8   10 F7      BPL &93E1
+     93EA   60         RTS
 .ECBT_5
-     91FD   E0
-     91FE   E0
-     91FF   80
+     81F3   E0
+     81F4   E0
+     81F5   80
 .SPBT_5
-     8FF8   E0
-     8FF9   E0
-     8FFA   80
-     8FFB   E0
-     8FFC   E0
-     8FFD   20
-     8FFE   E0
-     8FFF   E0
+     81F6   E0
+     81F7   E0
+     81F8   80
+     81F9   E0
+     81FA   E0
+     81FB   20
+     81FC   E0
+     81FD   E0
 .MSBAR_5
      95E5   8A         TXA
      95E6   0A         ASL A
@@ -32160,37 +32161,37 @@ Saving file '3-assembled-output/C6.bin'
      91EE   38         SEC
      91EF   60         RTS
 .ping_5
-     80F3   A2 01      LDX #&01
+     93EB   A2 01      LDX #&01
 .pl1_5
-     80F5   BD 59 03   LDA &0359,X
-     80F8   9D C1 03   STA &03C1,X
-     80FB   CA         DEX
-     80FC   10 F7      BPL &80F5
-     80FE   60         RTS
+     93ED   BD 59 03   LDA &0359,X
+     93F0   9D C1 03   STA &03C1,X
+     93F3   CA         DEX
+     93F4   10 F7      BPL &93ED
+     93F6   60         RTS
 .KS1_5
      84F3   A6 84      LDX &84
-     84F5   20 B4 BF   JSR &BFB4
+     84F5   20 B9 BF   JSR &BFB9
      84F8   A6 84      LDX &84
      84FA   4C FB 88   JMP &88FB
 .x5_KILLSHP
-     BFB4   20 24 04   JSR &0424
-     BFB7   FD 94
-.THERE_5
-     93E9   AE 67 03   LDX &0367
-     93EC   CA         DEX
-     93ED   D0 0E      BNE &93FD
-     93EF   AD 59 03   LDA &0359
-     93F2   C9 90      CMP #&90
-     93F4   D0 07      BNE &93FD
-     93F6   AD 5A 03   LDA &035A
-     93F9   C9 21      CMP #&21
-     93FB   F0 01      BEQ &93FE
-.THEX_5
-     93FD   18         CLC
-     93FE   60         RTS
-.x5_ZINF
      BFB9   20 24 04   JSR &0424
-     BFBC   DB 95
+     BFBC   FD 94
+.THERE_5
+     A7EA   AE 67 03   LDX &0367
+     A7ED   CA         DEX
+     A7EE   D0 0E      BNE &A7FE
+     A7F0   AD 59 03   LDA &0359
+     A7F3   C9 90      CMP #&90
+     A7F5   D0 07      BNE &A7FE
+     A7F7   AD 5A 03   LDA &035A
+     A7FA   C9 21      CMP #&21
+     A7FC   F0 01      BEQ &A7FF
+.THEX_5
+     A7FE   18         CLC
+     A7FF   60         RTS
+.x5_ZINF
+     BFBE   20 24 04   JSR &0424
+     BFC1   DB 95
 .msblob_5
      BF87   A2 04      LDX #&04
 .ss_5
@@ -32208,8 +32209,8 @@ Saving file '3-assembled-output/C6.bin'
      BF9D   D0 F8      BNE &BF97
      BF9F   60         RTS
 .Ze_5
-     94BF   20 B9 BF   JSR &BFB9
-     94C2   20 BE BF   JSR &BFBE
+     94BF   20 BE BF   JSR &BFBE
+     94C2   20 C3 BF   JSR &BFC3
      94C5   85 06      STA &06
      94C7   29 80      AND #&80
      94C9   85 48      STA &48
@@ -32220,7 +32221,7 @@ Saving file '3-assembled-output/C6.bin'
      94D2   85 47      STA &47
      94D4   85 4A      STA &4A
      94D6   85 4D      STA &4D
-     94D8   20 BE BF   JSR &BFBE
+     94D8   20 C3 BF   JSR &BFC3
      94DB   C9 F5      CMP #&F5
      94DD   2A         ROL A
      94DE   09 C0      ORA #&C0
@@ -32229,18 +32230,18 @@ Saving file '3-assembled-output/C6.bin'
      94E2   20 24 04   JSR &0424
      94E5   F5 95
 .x5_DORND
-     BFBE   20 24 04   JSR &0424
-     BFC1   F6 95
+     BFC3   20 24 04   JSR &0424
+     BFC6   F6 95
 .BAD_5
-     81F3   AD 72 03   LDA &0372
-     81F6   18         CLC
-     81F7   6D 75 03   ADC &0375
-     81FA   0A         ASL A
-     81FB   6D 79 03   ADC &0379
-     81FE   60         RTS
+     80F3   AD 72 03   LDA &0372
+     80F6   18         CLC
+     80F7   6D 75 03   ADC &0375
+     80FA   0A         ASL A
+     80FB   6D 79 03   ADC &0379
+     80FE   60         RTS
 .j5c_DEATH
-     BFC3   20 81 04   JSR &0481
-     BFC6   55 83
+     BFC8   20 81 04   JSR &0481
+     BFCB   55 83
 .ZERO_5
      82F3   A2 3A      LDX #&3A
      82F5   A9 00      LDA #&00
@@ -32250,8 +32251,8 @@ Saving file '3-assembled-output/C6.bin'
      82FB   10 FA      BPL &82F7
      82FD   60         RTS
 .x5x_TAS2
-     BFC8   20 12 04   JSR &0412
-     BFCB   4F 93
+     BFCD   20 12 04   JSR &0412
+     BFD0   4F 93
 .WARP_5
      BF2C   AE 3E 03   LDX &033E
      BF2F   BD 13 03   LDA &0313,X
@@ -32261,14 +32262,14 @@ Saving file '3-assembled-output/C6.bin'
      BF3A   AC 08 09   LDY &0908
      BF3D   30 07      BMI &BF46
      BF3F   A8         TAY
-     BF40   20 F8 89   JSR &89F8
+     BF40   20 F3 86   JSR &86F3
      BF43   4A         LSR A
      BF44   F0 3C      BEQ &BF82
 .WA3_5
      BF46   AC 2D 09   LDY &092D
      BF49   30 08      BMI &BF53
      BF4B   A0 25      LDY #&25
-     BF4D   20 F3 89   JSR &89F3
+     BF4D   20 F8 8F   JSR &8FF8
      BF50   4A         LSR A
      BF51   F0 2F      BEQ &BF82
 .WA2_5
@@ -32277,10 +32278,10 @@ Saving file '3-assembled-output/C6.bin'
      BF57   85 82      STA &82
      BF59   85 1B      STA &1B
      BF5B   AD 08 09   LDA &0908
-     BF5E   20 F0 B3   JSR &B3F0
+     BF5E   20 F5 B3   JSR &B3F5
      BF61   8D 08 09   STA &0908
      BF64   AD 2D 09   LDA &092D
-     BF67   20 F0 B3   JSR &B3F0
+     BF67   20 F5 B3   JSR &B3F5
      BF6A   8D 2D 09   STA &092D
      BF6D   A9 01      LDA #&01
      BF6F   85 87      STA &87
@@ -32290,19 +32291,19 @@ Saving file '3-assembled-output/C6.bin'
      BF77   A9 80      LDA #&80
      BF79   8D A4 7F   STA &7FA4
      BF7C   AE 45 03   LDX &0345
-     BF7F   4C E6 BF   JMP &BFE6
+     BF7F   4C EB BF   JMP &BFEB
 .WA1_5
      BF82   A9 28      LDA #&28
-     BF84   4C D2 BF   JMP &BFD2
+     BF84   4C D7 BF   JMP &BFD7
 .x5_EXNO3
-     BFCD   20 24 04   JSR &0424
-     BFD0   7C 7B
-.x5_NOISE
      BFD2   20 24 04   JSR &0424
-     BFD5   93 7B
+     BFD5   7C 7B
+.x5_NOISE
+     BFD7   20 24 04   JSR &0424
+     BFDA   93 7B
 .x5c_OUCH
-     BFD7   20 09 04   JSR &0409
-     BFDA   F2 84
+     BFDC   20 09 04   JSR &0409
+     BFDF   F2 84
 .HEE31_5
      87BF   A5 65      LDA &65
      87C1   29 BF      AND #&BF
@@ -32329,7 +32330,7 @@ Saving file '3-assembled-output/C6.bin'
      87ED   A5 48      LDA &48
      87EF   10 02      BPL &87F3
      87F1   C6 38      DEC &38
-     87F3   20 DC BF   JSR &BFDC
+     87F3   20 E1 BF   JSR &BFE1
      87F6   B0 05      BCS &87FD
      87F8   A2 04      LDX #&04
      87FA   4C 88 07   JMP &0788
@@ -32412,7 +32413,7 @@ Saving file '3-assembled-output/C6.bin'
      A7B3   85 81      STA &81
      A7B5   98         TYA
      A7B6   29 7F      AND #&7F
-     A7B8   20 EF A7   JSR &A7EF
+     A7B8   20 F3 89   JSR &89F3
      A7BB   2C C8 A7   BIT &A7C8
      A7BE   10 05      BPL &A7C5
      A7C0   49 FF      EOR #&FF
@@ -32423,8 +32424,8 @@ Saving file '3-assembled-output/C6.bin'
 .GSHT_5
      A7C6
 .x5x_LL145
-     BFDC   20 12 04   JSR &0412
-     BFDF   25 96
+     BFE1   20 12 04   JSR &0412
+     BFE4   25 96
 .LL129_5
      97E1   A6 3C      LDX &3C
      97E3   86 81      STX &81
@@ -32451,15 +32452,15 @@ Execute at &8000
 Reload at &95FD 
 S.ELTG &95FD  &97FD  &8000  &95FD 
 .x5_MVT1
-     BFE1   20 24 04   JSR &0424
-     BFE4   76 7D
+     BFE6   20 24 04   JSR &0424
+     BFE9   76 7D
 .x5x_LOOK1
-     BFE6   20 12 04   JSR &0412
-     BFE9   B6 98
+     BFEB   20 12 04   JSR &0412
+     BFEE   B6 98
 .CLYNS_5
      8FBF   A9 14      LDA #&14
      8FC1   85 2D      STA &2D
-     8FC3   20 FA B3   JSR &B3FA
+     8FC3   20 A0 BF   JSR &BFA0
      8FC6   A9 15      LDA #&15
      8FC8   A0 16      LDY #&16
      8FCA   A2 0A      LDX #&0A
@@ -32473,11 +32474,11 @@ S.ELTG &95FD  &97FD  &8000  &95FD
      8FDA   A9 0F      LDA #&0F
      8FDC   85 07      STA &07
      8FDE   A9 00      LDA #&00
-     8FE0   20 EB BF   JSR &BFEB
+     8FE0   20 F0 BF   JSR &BFF0
      8FE3   A9 FF      LDA #&FF
      8FE5   85 07      STA &07
      8FE7   A9 00      LDA #&00
-     8FE9   20 EB BF   JSR &BFEB
+     8FE9   20 F0 BF   JSR &BFF0
      8FEC   E8         INX
      8FED   E8         INX
      8FEE   E0 6E      CPX #&6E
@@ -32488,8 +32489,8 @@ S.ELTG &95FD  &97FD  &8000  &95FD
      8FF6   88         DEY
      8FF7   60         RTS
 .x5c_LYN
-     BFEB   20 09 04   JSR &0409
-     BFEE   8D 85
+     BFF0   20 09 04   JSR &0409
+     BFF3   8D 85
 Saving file '3-assembled-output/C5_7.bin'
 Saving file '3-assembled-output/C5_8.bin'
 Saving file '3-assembled-output/C5_10.bin'
@@ -35803,13 +35804,13 @@ End macro R_RUN
 Macro R_ENDPAGE:
      97BF
 End macro R_ENDPAGE
-     80F3   A2 01 BD ... INCBIN "3-assembled-output/C5_0p.bin"
-     81F3   AD 72 03 ... INCBIN "3-assembled-output/C5_1p.bin"
+     80F3   AD 72 03 ... INCBIN "3-assembled-output/C5_0p.bin"
+     81F3   E0 E0 80 ... INCBIN "3-assembled-output/C5_1p.bin"
      82F3   A2 3A A9 ... INCBIN "3-assembled-output/C5_2p.bin"
      83F3   8A 38 E9 ... INCBIN "3-assembled-output/C5_3p.bin"
      84F3   A6 84 20 ... INCBIN "3-assembled-output/C5_4p.bin"
-     85F3   0A 85 82 ... INCBIN "3-assembled-output/C5_5p.bin"
-     86F3   B5 46 49 ... INCBIN "3-assembled-output/C5_6p.bin"
+     85F3   B5 46 49 ... INCBIN "3-assembled-output/C5_5p.bin"
+     86F3   20 24 04 ... INCBIN "3-assembled-output/C5_6p.bin"
      87BF   A5 65 29 ... INCBIN "3-assembled-output/C5_7.bin"
      88BF   C9 02 F0 ... INCBIN "3-assembled-output/C5_8.bin"
      89F3   20 24 04 ... INCBIN "3-assembled-output/C5_9p.bin"
@@ -35818,8 +35819,8 @@ End macro R_ENDPAGE
      91BF   85 D1 18 ... INCBIN "3-assembled-output/C5_17.bin"
      92BF   A2 05 B5 ... INCBIN "3-assembled-output/C5_18.bin"
      93BF   A9 20 85 ... INCBIN "3-assembled-output/C5_19.bin"
-     94BF   20 B9 BF ... INCBIN "3-assembled-output/C5_20.bin"
-     95BF   20 B9 BF ... INCBIN "3-assembled-output/C5_21.bin"
+     94BF   20 BE BF ... INCBIN "3-assembled-output/C5_20.bin"
+     95BF   20 BE BF ... INCBIN "3-assembled-output/C5_21.bin"
      96BF   BE 25 09 ... INCBIN "3-assembled-output/C5_22.bin"
      97BF   8D AD 03 ... INCBIN "3-assembled-output/C5_23.bin"
 .R_DIRTYL0
