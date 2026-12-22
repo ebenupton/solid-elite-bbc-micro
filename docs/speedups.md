@@ -122,3 +122,42 @@ these follow it there:
 Two of the Master port's speed-ups do not apply: keeping FMLTU's argument
 in an operand and starting ex's token search nearer (the disc version's
 FMLTU has no log tables, and its text is in the cold bank).
+
+## The BBC Master port's latest speed-ups, back-ported
+
+The BBC Master port took about 55 ideas from the Amstrad CPC port's speed campaign (its branch `cpc-backport`,
+`docs/BACKPORT_LOG.md` and `docs/speedups.md` there) and went from 120,599 to 110,240 cycles per flight
+iteration. Those that apply here were carried over by hand, one per commit, rewritten for the disc source and the
+NMOS 6502; [BACKPORT_LOG.md](BACKPORT_LOG.md) is the log (each idea's outcome, how it was checked, the bytes
+found for it, and what was left and why). Each figure is the gate's comparison's on the commit (cycles per
+flight iteration of the gate's run, exact), the saving against the commit before it, page crossings that move
+with the code included. Bytes: + spent, - freed, by region; the rate is cycles saved per byte spent.
+
+| Change | Cycles per iteration | Saved | Bytes | Rate |
+|---|---:|---:|---|---:|
+| (the start, b4b51aa) | 218,651.0 | | | |
+| M1, M2, M4: `ACT`, `LASLI2`'s drawing and `SIGHT`'s tail are gone | 218,626.6 | 24.4 | -34 hot, -44 cold 6, -17 bank 7 cold pass | - |
+| D1: the disc rows' window clamps are gone (`r_dp2`, `r_drg`) | 218,204.5 | 422.1 | -24 bank 7 window | - |
+| G14, C10: `MA15`'s energy copy in `MA14`; `pc_a9` zeroed only when d = 0 | 218,196.0 | 8.5 | -2 hot, +4 cold 6 | 1.4 |
+| C2: `PC_ROWS` in one pass over the thresholds (`f_dforget` to the bank 7 gap) | 217,448.1 | 747.9 | +23 bank 7 window, +35 bank 7 gap | 12.9 |
+| F3: `F_FRAME` keeps XX0, INF and K3+10 only | 216,593.9 | 854.2 | -27 bank 6 | - |
+| F5: `F_FRAME` skips the calls with nothing to do | 216,540.9 | 53.0 | +2 bank 6 | 26.5 |
+| grind, S2: the blueprint slot's unused tail to `hot4`; the stardust's pitch step skipped when \|Q\| = 0 | 216,398.4 | 142.5 | -96 +18 hot | 7.9 |
+| G8: `MV45`'s z -= `DELTA` in line | 216,280.5 | 117.9 | +34 hot | 3.5 |
+| G3: `lv_mul` by quarter squares | 216,150.0 | 130.5 | +23 hot | 5.7 |
+| grind, G2: `MAS3` to the cold 6 pass; `MVS4`'s `MAD`s with the multiplier patched in (`mv4m`) | 215,999.3 | 150.7 | -33 +86 hot, +33 cold 6 | 1.8 |
+| Test option: `make fpoison=yes` | 215,999.3 | 0 | none | - |
+| grind, D4: black strips through `r_swk`; `ESCAPE` to overlay 2, the bulbs to cold 5, `SIGHT` to cold 6 | 215,130.5 | 868.8 | +143 bank 7 gap (-65 overlay region, -79 cold pass), +7 after the disc tables, +24 cold 6, +40 cold 5 | 5.8 |
+
+Over the back-port the gate's run went from 218,651.0 to 215,130.5 cycles per flight iteration (9.15 to 9.30
+it/s, 0.797 to 0.810 times the patched original's 11.47), 3,520.5 cycles (1.6%) saved, the gate passing on the
+series' tip.
+
+Most of the Master port's ideas pay less here, or not at all. The Model B's game logic was already through most
+of them (its own speed-ups, above, and the Electron port's stardust and copies), and its time goes elsewhere:
+of 218,651 cycles an iteration at the start, 107,659 were bank 7's (the disc layer's painter 69,263, the circle
+engine's rows, `PC_ROWS`, 31,896), 48,101 bank 4's (the circle engine's game part 15,830) and 29,173 the
+rasteriser's. So the painter's ideas (D1, C2, D4) and the frame's (F3, F5) are the biggest wins, and the game
+logic's are each worth 0.02% to 0.15%. And the memory is full: every byte the series spent was found for it,
+by moving code that runs at events, not every iteration, to where there was room (the byte grind in the log),
+at no measurable cost.

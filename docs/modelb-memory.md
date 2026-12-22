@@ -12,7 +12,7 @@ DFS 1.20, the 8271 controller) and 64K of sideways RAM in four banks.
 | `&0100-&01FF` | the stack | the stack, and `XX3` at its bottom | the same |
 | `&0200-&02FF` | the MOS's vectors and variables (`&02A1-&02B0`: the ROM type table) | WRCHV, BRKV, IRQ1V point at its code | WRCHV and BRKV point at the resident block; `PROBE` reads the ROM table |
 | `&0300-&03CF` | VDU and cassette workspace | `UP` (Elite never uses the MOS's VDU drivers: WRCHV is its own) | the same |
-| `&0400-&07FF` | the language's workspace | `WORDS`: the text tokens `QQ18`, `SNE`, `ACT` | resident block A, then `SNE` and `ACT` |
+| `&0400-&07FF` | the language's workspace | `WORDS`: the text tokens `QQ18`, `SNE`, `ACT` | resident block A, then `SNE` and (flight) `UNIV` |
 | `&0800-&08FF` | sound workspace and buffers, printer buffer | `QQ16` at `&0880` | the same |
 | `&0900-&0CFF` | RS423, cassette and speech buffers, user characters | `K%` and the line heaps; the loader's last part at `&0B00`; the commander file at `&0B00` and its OSFILE block at `&0C00` | the same |
 | `&0D00-&0DFF` | DFS's NMI routine, and the MOS's ROM workspace table | `CATD` at `&0D7A` | the same, and nothing else |

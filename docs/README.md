@@ -72,6 +72,7 @@ default commander's checksum.
 | Part 3: the planet's surface made every iteration close up, every other in deep space (`make circles=off`: 13.20 it/s, 1.142 times, 151,527 cycles) | 7.48 | 0.647 | 267,323 |
 | Part 3: the planet's half spin by half steps on every iteration; against the patched original, which flies another run with them, 12.64 it/s (`make circles=off`: 12.27 it/s, 0.970 times, 163,029 cycles) | 7.25 | 0.574 | 275,703 |
 | Part 3: the sun kept in its slot while the station holds slot 1 (a fourth patch to the reference, `sunref`), and the CPC port's findings as the BBC Master port has them: the disc rows by thresholds and in pairs, the stardust's skips, the compass dot drawn only when it moves, and smaller ones; against the patched original, 12.63 it/s (`make circles=off`: 12.87 it/s, 1.019 times, 155,349 cycles) | 7.47 | 0.591 | 267,764 |
+| Part 3: the BBC Master port's latest speed-ups, back-ported ([BACKPORT_LOG.md](BACKPORT_LOG.md)): from 9.15 it/s (218,651 cycles) against the patched original's 11.47, as the port stood before them | 9.30 | 0.810 | 215,131 |
 
 These are the gate's run: the pilot's mix of launches, fights, approaches to
 the station and hyperspace jumps, over 10,000 iterations (in the last row's

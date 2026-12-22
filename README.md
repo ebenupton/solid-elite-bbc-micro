@@ -53,29 +53,29 @@ The Model B has 64K of sideways RAM against the Master's 64K plus 20K of shadow 
 
 ## Speed
 
-In the gate's flight run (a deterministic pilot's three launches, two dockings and three hyperspace jumps over 10,000 iterations, most of it on the long approaches to big planets), the port runs at 9.15 main-loop iterations per emulated second (218,651 cycles an iteration), against the original's 11.47 (the original with the planet's half spin and the sun's parking, as the comparison has it): 0.797 times its speed. Everything is drawn filled, double-buffered, on the same 2 MHz 6502 that runs the game. Most of the gap is the planets' surfaces: with plain disc planets (`make circles=off`) the port runs at 15.45, 1.346 times the original. By the pilot's phase, over the same run:
+In the gate's flight run (a deterministic pilot's three launches, two dockings and three hyperspace jumps over 10,000 iterations, most of it on the long approaches to big planets), the port runs at 9.30 main-loop iterations per emulated second (215,131 cycles an iteration), against the original's 11.47 (the original with the planet's half spin and the sun's parking, as the comparison has it): 0.810 times its speed. (The BBC Master port's latest speed-ups took it there from 9.15 and 218,651: [docs/BACKPORT_LOG.md](docs/BACKPORT_LOG.md).) Everything is drawn filled, double-buffered, on the same 2 MHz 6502 that runs the game. Most of the gap is the planets' surfaces: with plain disc planets (`make circles=off`) the port runs at 15.81 (126,532 cycles), 1.377 times the original (15.45 before the Master's latest speed-ups). By the pilot's phase, over the same run:
 
 | Phase | Iterations | Original (wireframe) | Port | Port, `circles=off` |
 |---|---:|---:|---:|---:|
-| Combat | 1,497 | 8.94 | 8.26 | 23.22 |
-| Hyperspace | 258 | 8.65 | 7.45 | 22.31 |
-| Approach | 8,080 | 12.25 | 9.40 | 14.41 |
+| Combat | 1,497 | 8.94 | 8.32 | 23.26 |
+| Hyperspace | 258 | 8.65 | 7.50 | 22.47 |
+| Approach | 8,080 | 12.25 | 9.58 | 14.79 |
 
-The gate's run is the game's own, so its figures move whenever the game's random numbers do. `6-harness/bbench.mjs` times nine frozen scenes instead, in cycles per iteration, here for the previous release (4d265a0) and this build; its noise is about ±1.5%:
+The gate's run is the game's own, so its figures move whenever the game's random numbers do. `6-harness/bbench.mjs` times nine frozen scenes instead, in cycles per iteration, here for the previous release (4d265a0), the build before the BBC Master port's latest speed-ups (b4b51aa) and this build; its noise is about ±1.5%:
 
-| Scene | Previous release | This build |
-|---|---:|---:|
-| Flight | 166,340 | 164,934 |
-| Combat | 97,684 | 97,764 |
-| Beach ball | 193,346 | 189,199 |
-| Sun | 210,184 | 205,487 |
-| Docking | 389,648 | 372,281 |
-| Station's zone | 320,790 | 316,713 |
-| Rear view | 192,736 | 188,610 |
-| Approach | 202,563 | 194,862 |
-| Departure | 292,246 | 280,663 |
+| Scene | Previous release | b4b51aa | This build |
+|---|---:|---:|---:|
+| Flight | 166,340 | 164,934 | 163,606 |
+| Combat | 97,684 | 97,764 | 97,721 |
+| Beach ball | 193,346 | 189,199 | 187,121 |
+| Sun | 210,184 | 205,487 | 203,095 |
+| Docking | 389,648 | 372,281 | 369,555 |
+| Station's zone | 320,790 | 316,713 | 314,857 |
+| Rear view | 192,736 | 188,610 | 186,819 |
+| Approach | 202,563 | 194,862 | 190,558 |
+| Departure | 292,246 | 280,663 | 278,626 |
 
-Docking takes 4.5% fewer cycles, the departure 4.0%, the approach 3.8%, the sun 2.2%, the beach ball and the rear view 2.1%, the station's zone 1.3% and flight 0.8%; combat, held by the 25 a second cap, is unchanged.
+Against the previous release, b4b51aa took 4.5% fewer cycles docking, 4.0% on the departure, 3.8% on the approach, 2.2% at the sun, 2.1% on the beach ball and in the rear view, 1.3% in the station's zone and 0.8% in flight; the Master's latest speed-ups take 2.2% more off the approach, 1.1% to 1.2% off the beach ball and the sun, 0.6% to 1.0% off the rest; combat, held by the 25 a second cap, is unchanged.
 
 ## Testing
 
