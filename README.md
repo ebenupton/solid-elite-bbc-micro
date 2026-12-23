@@ -53,7 +53,7 @@ The Model B has 64K of sideways RAM against the Master's 64K plus 20K of shadow 
 
 ## Speed
 
-In the gate's flight run (a deterministic pilot's three launches, two dockings and three hyperspace jumps over 10,000 iterations, most of it on the long approaches to big planets), the port runs at 9.30 main-loop iterations per emulated second (215,131 cycles an iteration), against the original's 11.47 (the original with the planet's half spin and the sun's parking, as the comparison has it): 0.810 times its speed. (The BBC Master port's latest speed-ups took it there from 9.15 and 218,651: [docs/BACKPORT_LOG.md](docs/BACKPORT_LOG.md).) Everything is drawn filled, double-buffered, on the same 2 MHz 6502 that runs the game. Most of the gap is the planets' surfaces: with plain disc planets (`make circles=off`) the port runs at 15.81 (126,532 cycles), 1.377 times the original (15.45 before the Master's latest speed-ups). By the pilot's phase, over the same run:
+In the gate's flight run (a deterministic pilot's three launches, two dockings and three hyperspace jumps over 10,000 iterations, most of it on the long approaches to big planets), the port runs at 9.30 main-loop iterations per emulated second (215,131 cycles an iteration), against the original's 11.47 (174,293 cycles; the original drawing wireframes, with the planet's half spin and the sun's parking, as the comparison has it): 0.810 times its speed. Everything is drawn filled, double-buffered, on the same 2 MHz 6502 that runs the game. Most of the gap is the planets' surfaces: with plain disc planets (`make circles=off`) the port runs at 15.81 (126,532 cycles), 1.377 times the original. By the pilot's phase, over the same run:
 
 | Phase | Iterations | Original (wireframe) | Port | Port, `circles=off` |
 |---|---:|---:|---:|---:|
@@ -61,21 +61,21 @@ In the gate's flight run (a deterministic pilot's three launches, two dockings a
 | Hyperspace | 258 | 8.65 | 7.50 | 22.47 |
 | Approach | 8,080 | 12.25 | 9.58 | 14.79 |
 
-The gate's run is the game's own, so its figures move whenever the game's random numbers do. `6-harness/bbench.mjs` times nine frozen scenes instead, in cycles per iteration, here for the previous release (4d265a0), the build before the BBC Master port's latest speed-ups (b4b51aa) and this build; its noise is about ±1.5%:
+The gate's run is the game's own, so its figures move whenever the game's random numbers do. `6-harness/bbench.mjs` times nine frozen scenes instead, in cycles per iteration, for the original (drawing wireframes) and the port; its noise is about ±1.5%:
 
-| Scene | Previous release | b4b51aa | This build |
+| Scene | The original | The port | Against the original |
 |---|---:|---:|---:|
-| Flight | 166,340 | 164,934 | 163,606 |
-| Combat | 97,684 | 97,764 | 97,721 |
-| Beach ball | 193,346 | 189,199 | 187,121 |
-| Sun | 210,184 | 205,487 | 203,095 |
-| Docking | 389,648 | 372,281 | 369,555 |
-| Station's zone | 320,790 | 316,713 | 314,857 |
-| Rear view | 192,736 | 188,610 | 186,819 |
-| Approach | 202,563 | 194,862 | 190,558 |
-| Departure | 292,246 | 280,663 | 278,626 |
+| Flight | 278,661 | 163,606 | 1.70 |
+| Combat | 132,101 | 97,721 | 1.35 |
+| Beach ball | 286,830 | 187,121 | 1.53 |
+| Sun | 235,743 | 203,095 | 1.16 |
+| Docking | 328,282 | 369,555 | 0.89 |
+| Station's zone | 386,321 | 314,857 | 1.23 |
+| Rear view | 290,628 | 186,819 | 1.56 |
+| Approach | 109,920 | 190,558 | 0.58 |
+| Departure | 239,111 | 278,626 | 0.86 |
 
-Against the previous release, b4b51aa took 4.5% fewer cycles docking, 4.0% on the departure, 3.8% on the approach, 2.2% at the sun, 2.1% on the beach ball and in the rear view, 1.3% in the station's zone and 0.8% in flight; the Master's latest speed-ups take 2.2% more off the approach, 1.1% to 1.2% off the beach ball and the sun, 0.6% to 1.0% off the rest; combat, held by the 25 a second cap, is unchanged.
+("Against" is speed: the original's cycles over the port's.) Combat is held by the 25 a second cap. The port is slower than the original docking, where the station's faces cover most of the screen, and on the long approach to a crater planet and the departure from a beach ball, where the original draws the planet as an outline and the port fills it and its surface. Scenes like these two make up much of the gate's run (the approaches are nearly half its iterations), which is why its figure is below the original's.
 
 ## Testing
 
