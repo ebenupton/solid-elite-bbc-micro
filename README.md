@@ -18,7 +18,7 @@ What's new:
 * **The original's dashboard, under a full-width space view.** The space view runs at the 6845's 2 MHz character clock (256 four-colour pixels a line) and the dashboard is the original Model B's, in mode 5's format at the 1 MHz clock. The video ULA's clock is switched twice a field, in mid-line, by a timer interrupt, timed to the cycle so that every horizontal sync is exactly 64 microseconds from the last ([docs/video-timing.md](docs/video-timing.md)).
 * **No stars through the station.** In the last iterations before docking you are past the slot's face, inside the station's hull, where the station draws nothing; the view now stays the black of the slot instead of showing the stars, the sun and the lens flare beyond it, as in the Master port.
 * **A solid hangar** when you dock, and the Constrictor turning in solid in the mission briefing.
-* **Faster game logic.** Speed-ups to the multiplication, division, square root, stardust, keyboard-scanning and line-drawing routines, rewritten for the NMOS 6502, one idea per commit. With the original's wireframe they make the game 22% faster in flight.
+* **Faster game logic.** Speed-ups to the multiplication, division, square root, stardust, keyboard-scanning and line-drawing routines, rewritten for the NMOS 6502, one idea per commit, pay for the solid drawing.
 * **The original game, exactly.** The game logic is Acornsoft's, but for the sun's parking above: given the same keypresses, the port plays out the same game as the original with that change, iteration for iteration, and its save files are byte-identical with the original's.
 
 <p align="center">
@@ -53,18 +53,11 @@ The Model B has 64K of sideways RAM against the Master's 64K plus 20K of shadow 
 
 ## Speed
 
-In the gate's flight run (a deterministic pilot's three launches, two dockings and three hyperspace jumps over 10,000 iterations, most of it on the long approaches to big planets), the port runs at 9.30 main-loop iterations per emulated second (215,131 cycles an iteration), against the original's 11.47 (174,293 cycles; the original drawing wireframes, with the planet's half spin and the sun's parking, as the comparison has it): 0.810 times its speed. Everything is drawn filled, double-buffered, on the same 2 MHz 6502 that runs the game. Most of the gap is the planets' surfaces: with plain disc planets (`make circles=off`) the port runs at 15.81 (126,532 cycles), 1.377 times the original. By the pilot's phase, over the same run:
+Cycles per main-loop iteration for the original (Acornsoft's BBC Micro disc Elite, drawing wireframes) and the port. The first row is the gate's flight run (a deterministic pilot's three launches, two dockings and three hyperspace jumps over 10,000 iterations, most of it on the long approaches to big planets, with the planet's half spin and the sun's parking in the original, as the comparison has it); the rest are nine frozen scenes timed by `6-harness/bbench.mjs`, whose noise is about ±1.5%. "Speed" is the original's cycles over the port's.
 
-| Phase | Iterations | Original (wireframe) | Port | Port, `circles=off` |
-|---|---:|---:|---:|---:|
-| Combat | 1,497 | 8.94 | 8.32 | 23.26 |
-| Hyperspace | 258 | 8.65 | 7.50 | 22.47 |
-| Approach | 8,080 | 12.25 | 9.58 | 14.79 |
-
-The gate's run is the game's own, so its figures move whenever the game's random numbers do. `6-harness/bbench.mjs` times nine frozen scenes instead, in cycles per iteration, for the original (drawing wireframes) and the port; its noise is about ±1.5%:
-
-| Scene | The original | The port | Against the original |
+| Scene | The original | The port | Speed |
 |---|---:|---:|---:|
+| Gate flight run | 174,293 | 215,131 | 0.81 |
 | Flight | 278,661 | 163,606 | 1.70 |
 | Combat | 132,101 | 97,721 | 1.35 |
 | Beach ball | 286,830 | 187,121 | 1.53 |
@@ -75,7 +68,7 @@ The gate's run is the game's own, so its figures move whenever the game's random
 | Approach | 109,920 | 190,558 | 0.58 |
 | Departure | 239,111 | 278,626 | 0.86 |
 
-("Against" is speed: the original's cycles over the port's.) Combat is held by the 25 a second cap. The port is slower than the original docking, where the station's faces cover most of the screen, and on the long approach to a crater planet and the departure from a beach ball, where the original draws the planet as an outline and the port fills it and its surface. Scenes like these two make up much of the gate's run (the approaches are nearly half its iterations), which is why its figure is below the original's.
+Combat is held by the 25 a second cap; docking, where the station's faces cover most of the screen, and the approach to a crater planet and the departure from a beach ball, where the original draws the planet as an outline and the port fills it and its surface, are slower than the original, and scenes like the last two make up much of the gate's run.
 
 ## Testing
 
@@ -84,7 +77,7 @@ Every commit was checked against the released game (the Stairway to Hell disc), 
 * **The gate** ([6-harness](6-harness/README.md), `make verify`) flies both with a deterministic pilot for 10,000 iterations and requires the game state to be the original's at every one, then docks, launches and docks again, saves, loads, fails to load and catalogues through the game's disc menu, compares the saved file byte for byte with the one the original saves, and changes views in flight. The speed-ups were each checked routine by routine against the original's on every input or a large random sample (`test_routines.py`), the rasteriser primitive by primitive against a pixel-exact model (`test_raster.py`), and the frame layer and the planets' surfaces on their own (`test_frame.py`).
 * **Every horizontal sync, exactly 64 microseconds.** `bhsync.mjs` logs every horizontal sync of an instrumented headless jsbeeb through the gate's run and the screens and views, millions of them, and requires every interval to be 128 cycles and every field 312 lines; fault injection (an interrupt held off by up to 300 cycles) leaves every interval at 128, and builds with a switch moved a cycle or two outside its two-cycle window fail it.
 * **Patches to the original in the comparison.** The original runs unchanged but for four things the harness does to it: at the altitude check, `Q` is set to 0 in both runs (the original takes a square root of whatever the last routine left there); an explosion's first random number takes C = 1, as the port's code leaves it; the planet turns by its own pitch and roll by half the original's angle, worked out exactly as the port works out its half spin; and the sun is parked while the station holds its slot, by the port's own routines assembled for the original (`2-build-files/sunref.py`): their code and the station's own line heap in a sideways RAM slot the original never uses, paged in whenever the flight program runs, the parked sun in `WP`'s free tail, and seven sites in the original's code, each the same length and checked against the original's bytes before it is written. `6-harness/bsunref.mjs` proves at every gate that this fourth patch changes the original's memory only at its sites and in its slot, that its code only runs and its heap is only touched with the slot paged, and that only its code, the main loop's copy of a ship's data and the filing system write the parked sun; and a passive variant, whose station never parks the sun, leaves the original's game state identical over the gate's runs. With these the whole game state, the planet's vectors and the parked sun included, matches at every iteration.
-* **Soak tests** with Dom Pajak's [elite-agent](https://github.com/8bitkick/elite-agent) playing the original while the port replays the same inputs read for read, comparing the game state at every iteration and the dashboard byte for byte ([6-harness/agentplay](6-harness/agentplay/README.md)). The last soak, on this build (the BBC Master port's latest speed-ups back-ported), ran 52 sessions and 777,309 iterations with the game state identical throughout: both missions, fuel and cargo scooping, all eight galaxies, witchspace, 44 escape pods, energy bombs, E.C.M., missiles and the docking computer, the docked screens and the disc menu, saves and loads, and 76 deaths ([docs/BACKPORT_LOG.md](docs/BACKPORT_LOG.md)). It found a bug the back-port had brought in, the E.C.M. bulb drawn wrongly, fixed before release; its dashboard check also shows an older difference after an escape pod or drained shields and a docking (some indicator bars drawn differently for a while, the game unaffected), recorded in [6-harness/agentplay/README.md](6-harness/agentplay/README.md). The soak before it ran 58 sessions and 1.35 million iterations, and an earlier one found a hang after every death, since fixed.
+* **Soak tests** with Dom Pajak's [elite-agent](https://github.com/8bitkick/elite-agent) playing the original while the port replays the same inputs read for read, comparing the game state at every iteration and the dashboard byte for byte ([6-harness/agentplay](6-harness/agentplay/README.md)): over two million iterations, with both missions, fuel and cargo scooping, all eight galaxies, witchspace, escape pods, energy bombs, E.C.M., missiles and the docking computer, the docked screens and the disc menu, saves and loads, and deaths. The dashboard check shows one known difference after an escape pod or drained shields and a docking (some indicator bars drawn differently for a while, the game unaffected), recorded in [6-harness/agentplay/README.md](6-harness/agentplay/README.md).
 
 ## Credits
 
@@ -104,13 +97,9 @@ The copyright position is unchanged from Mark's repository: the original game an
 
 ## The port
 
-The port is a series of commits on top of Mark's source, in three parts:
+The port is a series of commits on top of Mark's source, one idea per commit: a new memory map, moving both programs out of main RAM into sideways RAM, two banks each, swapped from disc at the same moments as the original swapped them, and leaving main RAM below the screen and two banks for a renderer; speed-ups to the game logic; and the Master port's renderer, rewritten for the NMOS 6502 and the Model B's memory, with filled ships lit by the sun, a double-buffered four-colour screen, disc planets and suns drawn incrementally, their surfaces drawn by one circle engine, the lens flare, the hangar and the briefing's ship, and the original's dashboard at the 1 MHz clock below the space view.
 
-1. **The memory map.** Both programs move out of main RAM into sideways RAM, two banks each, swapped from disc at the same moments as the original swapped them, leaving main RAM below the screen and two banks for a renderer. The game is still the original, iteration for iteration and pixel for pixel: 11.87 flight iterations per emulated second against the original's 11.85.
-2. **The speed-ups.** The game logic made faster one idea per commit, still drawing the original's wireframe pixel for pixel: 14.51 flight iterations per emulated second (1.224 times the original).
-3. **The filled renderer.** The Master port's renderer, rewritten for the NMOS 6502 and the Model B's memory: filled ships lit by the sun, a double-buffered four-colour screen, disc planets and suns drawn incrementally, the sun kept in its slot while the station is near, the lens flare, the hangar and the briefing's ship; the original's dashboard at the 1 MHz clock below the space view; then the planets' surfaces, with the Master port's faster circle arithmetic and the planet's half spin, and the CPC port's findings as the Master port has them. The gate's flight run gives 7.47 iterations per emulated second (0.591 times the original with the same half spin and sun), or 12.87 (1.019 times) with plain disc planets.
-
-Throughout, the game logic is the original's: the port's game state matches the release at every iteration, and save files are byte-identical with the original's. See [docs/README.md](docs/README.md) for the step-by-step results, [docs/renderer.md](docs/renderer.md) for the renderer, [docs/speedups.md](docs/speedups.md) for the speed-ups, [docs/memory-map.md](docs/memory-map.md) for the layout and [docs/video-timing.md](docs/video-timing.md) for the split screen's timing.
+Throughout, the game logic is the original's: the port's game state matches the release at every iteration, and save files are byte-identical with the original's. See [docs/README.md](docs/README.md) for the details, [docs/renderer.md](docs/renderer.md) for the renderer, [docs/speedups.md](docs/speedups.md) for the speed-ups, [docs/memory-map.md](docs/memory-map.md) for the layout and [docs/video-timing.md](docs/video-timing.md) for the split screen's timing.
 
 ---
 
