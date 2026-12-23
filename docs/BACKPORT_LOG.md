@@ -13,7 +13,7 @@ is deterministic, and as the game state is identical both builds fly the same it
 from the commit before it by the change and by the page crossings that move with the code. Bytes are the free
 space the build reports, by region, before and after (+ spent, - freed).
 
-**Result:** `make verify` passes on the series' tip (`VERIFY PASS 11.47 9.30 0.810 215130.5`), at **215,130.5
+**Result:** `make verify` passes on the series' tip (`VERIFY PASS 11.47 9.30 0.810 215130.5`, on 73fc1d3 and again on 3527b32, the soak's fix), at **215,130.5
 cycles per flight iteration against 218,651.0 at b4b51aa: 3,520.5 saved (1.6%)**, 9.30 flight iterations per
 emulated second against 9.15, and against the original's 11.47 (0.810 times, from 0.797).
 
@@ -34,6 +34,7 @@ emulated second against 9.15, and against the original's 11.47 (0.810 times, fro
 | fc1ca7b | grind, G2 | `MAS3` in the cold 6 pass; `MVS4`'s four `MAD`s through `mv4m`, \|alpha\| or \|beta\| patched in | 215,999.3 | 150.7 | hot -33 +86, cold 6 +33 |
 | 1068c1c | (test) | `make fpoison=yes`: a build whose `F_FRAME` poisons the zero page it does not keep (F3's check) | 215,999.3 | 0 | none in the standard build |
 | a69ca4d | grind, D4 | `ESCAPE` in overlay 2, the bulbs in the cold 5 pass, `SIGHT` in the cold 6 pass, `C6SZ` the pass's size; black strips through `r_swk` and `rs_putk` | 215,130.5 | 868.8 | bank 7 gap +143 (overlay region -65, cold pass -79), bank 7 after the disc part's tables +7, cold 6 +24 (its room +17, bank 6 frame code's room -17), cold 5 +40 |
+| 3527b32 | (fix) | The E.C.M. bulb: `ECBLB` loads Y with `HI(ECBT)` itself and `ECBT` runs on into `SPBT` (D4's grind had put them in different pages of the cold 5 pass; found by the soak, below) | 215,130.5 | 0 | cold 5 +2 |
 
 ## How each change was checked
 
@@ -72,6 +73,36 @@ emulated second against 9.15, and against the original's 11.47 (0.810 times, fro
   passes (`gfx-raster_disc-bank7gap.asm`, `gfx-raster_disc-bank7low.asm`); `bmap.py` counts the gap's code (the
   map showed its bytes as free since C2) and says which zero page `F_FRAME` keeps; the Makefile's `fpoison=yes`
   (`_FPOISON`); `6-harness/lvtest.py` and `swktest.py`, the two py65 tests above, are new.
+
+## The soak (elite-agent, 22-23 December)
+
+`6-harness/agentplay`: elite-agent's player plays the original (the gate's reference, with its patches) while the
+port replays every read in lockstep; game state compared at every iteration, the dashboard byte for byte at every
+iteration in flight, saves, BRKs, hangs and crashes checked. The setup was proved first on b4b51aa (a 5-minute
+session with every chaos action: clean). Then the soak plan and the publish plan again with new seeds (+1000), and
+eight sessions weighted to what this series moved (the escape pod now in overlay 2, deaths, energy bombs, E.C.M.,
+the flight screens' overlays), at one or three jobs as the machine allowed:
+
+- **On 73fc1d3** (the series as first committed): 8 sessions, 122,469 iterations, game state identical in all;
+  the dashboard differed in 7, at the left dials' cell r5c7 from the first E.C.M. on. **A back-port bug**: D4's
+  grind moved the bulbs and their bitmaps to the cold 5 pass, which is flowed into pieces, and `ECBT` went to
+  `&91FD`, `SPBT` to `&8FF8`; `ECBLB` jumped to `BULB-2` (Y = `HI(SPBT)`, the original's assumption that the two
+  share a page), so the E.C.M. bulb EORed 8 bytes of bank 5 onto the dashboard instead of the "E". b4b51aa
+  replays the same log clean. Fixed in 3527b32 (`ECBLB` loads `HI(ECBT)` itself, `ECBT` runs on into `SPBT`, whose
+  first five bytes are the E's last five; 2 bytes of cold 5); `make verify` passes on it with the same figures
+  (`VERIFY PASS 11.47 9.30 0.810 215130.5`). Repro: `6-harness/agentplay/repro/ecm-bulb.jsonl`.
+- **On 3527b32**: 52 sessions, 1,202 game minutes, **777,309 iterations compared (703,461 in flight), game state
+  identical in every one**, 668,630 dashboard checks; 28 of the sessions with the candidate's dead registers
+  scrambled (`--deadregs`, 4.7 million scrambles). Eleven commanders, the curious, fair, efficient, nosave and load
+  modes (six loads of commanders saved by earlier sessions), all eight galaxies; in the reference, 44 escape pods,
+  76 deaths, 44 energy bombs, 308 E.C.M.s, 263 launches, 284 dockings, 91 galactic jumps, 21 mis-jumps, both
+  missions, 234 save-file checks (all the same). (Three of the scoop sessions, seeds 1033, 1040 and 1042, played
+  the same game: their chaos never found a canister.) What remains is older than the series:
+  - the dashboard's bars after an escape pod or drained shields and a docking (the shields and energy banks, or
+    the cabin temperature, drawn differently from the original's for 15 to 539 iterations; game state identical):
+    3 sessions here and 1 on 73fc1d3, each log replayed on b4b51aa with the same difference. Not fixed; repro
+    `6-harness/agentplay/repro/dashboard-after-pod.jsonl`;
+  - `orig-disc-lost` once (a save after a death loses the original's disc, the original's own behaviour).
 
 ## The byte grind
 

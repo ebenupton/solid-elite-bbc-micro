@@ -183,3 +183,19 @@ game writes over `WP` (the title screen, its workspaces), where `CATD` left DFS'
 the next launch (whose `TT110` calls `CATD` again) writes that catalogue back, so the
 reference's disc loses its files and its next `R.D.CODE` fails with "Bad command"; the
 port's disc keeps its files (about 25 game minutes to replay).
+`ecm-bulb.jsonl` (to iteration 1019; the first E.C.M. at iteration 1017) is a port bug, fixed (3527b32):
+the BBC Master port's back-port moved the bulbs to the cold 5 pass, which is flowed into pieces,
+and `ECBT` and `SPBT` went to different pages, so the E.C.M. bulb drew 8 bytes of bank 5 on the
+dashboard (`observable: ... dashboard left dials ... cells r5c7`); a build without the fix shows
+it, b4b51aa and the fix do not: `replay.mjs --log 6-harness/agentplay/repro/ecm-bulb.jsonl --out DIR
+--cand 3-assembled-output/build.json`.
+`dashboard-after-pod.jsonl` (to iteration 20732, about 6 minutes to replay) is the port's, older
+than the back-port (b4b51aa shows it too), and not fixed: the escape pod (iteration 20423) with
+the shields and energy drained (the chaos overlay's `hurt`), then the docking and a new launch,
+after which the port's dashboard shows the aft shield and two energy banks empty from iteration
+20730 while the game state, and the original's dashboard, have them full (not diagnosed: a
+suspect is the indicators' cache, `DLAST`, as the indicators are drawn only when they change,
+and it is in bank 6, which a program's load does not reset). The game state is identical throughout. Two more sessions of the soak of 22-23 December show the
+same family on both builds: `hurt`, then the disc menu and a launch (the shields and two energy
+banks empty in the port's dashboard), and the escape pod then `heat` (the cabin temperature's
+bar drawn in the port's, empty in the original's, for 15 iterations).
