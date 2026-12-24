@@ -512,15 +512,15 @@ what the frames can use, the docked code's are free only while docked.
 | bank 5 | `&B400-&BE57` | the per-x tables, the row pages, the stars, `r_setup`, the repair, `R_GETW`, `r_pclip`, `r_pset`, `R_SPAN`, `R_DOT`, `R_MARKDIRTY`, `R_INIT` | 2648 | 0 |
 | bank 5 | `&BE58-&BFFF` | `RJT`, the jump table; at the top, the cold 5 pass's place `C5HI%` (318 bytes) | 344 | 80 |
 | bank 6 | `&8000-&996B` | the flight code's cold 6 pass (`Area: cold 6`: `elite-flight-c6.asm`, `C6.bin`; the room `C6SZ`) | 6508 | 0 |
-| bank 6 | `&996C-&B38D` | the frame layer's code (bank 6 passes) | 6690 | 0 |
-| bank 6 | `&B38E-&B6AB` | the faces' and the lighting's tables | 798 | 0 |
-| bank 6 | `&B6AC-&B6BD` | (free: the state that follows is placed as high as it goes) | 0 | 18 |
+| bank 6 | `&996C-&B38A` | the frame layer's code (bank 6 passes) | 6687 | 0 |
+| bank 6 | `&B38B-&B6A8` | the faces' and the lighting's tables | 798 | 0 |
+| bank 6 | `&B6A9-&B6BD` | (free: the state that follows is placed as high as it goes) | 0 | 21 |
 | bank 6 | `&B6BE-&B8FF` | the state: the ship records, the zero page `F_FRAME` keeps, the faces' levels (`F_INIT`'s code in their room until they are first written) | 578 | 0 |
 | bank 6 | `&B900-&BC70` | the state, page aligned: the text map, its rows' counts, `F_PFHOLD`'s, the docking slot | 850 | 31 |
 | bank 6 | `&BC71-&BFBF` | `FCSLOT`: the face lists of the set loaded | 847 | 0 |
 | bank 6 | `&BFC0-&BFFF` | `FJT`, the dispatcher; in the last 12 bytes the hangar's background's jumps into the bank (`FHV%`) | 58 | 6 |
 
-Free, by place: main RAM 4, main RAM (flight) 0, main RAM (docked) 1047, bank 4 (flight) 4, bank 4 (docked) 3274, bank 7 (flight) 12, bank 7 (docked) 4968, bank 5 163, bank 6 55.
+Free, by place: main RAM 4, main RAM (flight) 0, main RAM (docked) 1047, bank 4 (flight) 4, bank 4 (docked) 3274, bank 7 (flight) 12, bank 7 (docked) 4968, bank 5 161, bank 6 58.
 
 **The build's check.** `2-build-files/mapcheck.py`, which `make` runs once
 every program and bank is assembled, fails the build if a place is out of

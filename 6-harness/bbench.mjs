@@ -64,9 +64,10 @@ import { runElite, loadBuild, regionsFor, physRead, progHooks, CAND_BUILD } from
 import { makePilot, patchCommander } from "./bpilot.mjs";
 import { parseArgs } from "./args.mjs";
 import { writeFileSync, mkdirSync } from "fs";
+import { deflateSync } from "zlib";
 import { resolve } from "path";
 
-const a = parseArgs({ build: "value", scene: "value", n: "value", warm: "value", out: "value", dump: "value", prof: "value" });
+const a = parseArgs({ build: "value", scene: "value", n: "value", warm: "value", out: "value", dump: "value", prof: "value", shots: "value" });
 const BUILD = resolve(a.build || CAND_BUILD);
 const b = loadBuild(BUILD);
 const sy = b.progs.flight.sy;
@@ -109,7 +110,36 @@ const SCENES = {
     departure: { planet: { x: 0, y: 0, z: R(105), roll: 127, pitch: 127, nose: [0.708, 0.643, -0.292], roof: [-0.643, 0.416, -0.643], side: [-0.292, 0.643, 0.708] },
         slot1: { type: SST, x: 0, y: -1, z: -5000, roll: 255 }, park: { x: -65280, y: 0, z: -530000 }, ships: [], view: 0, delta: 18, alpha: 0, beta: 0 },
 };
+// Posed scenes for the lens flare in the other views (not timed by default:
+// --scene sunrear,sunleft,sunback): the sun in the rear view, in the left
+// view, and then (sunback) behind us in the front view, so that the frames
+// after the change show what the rear view's flare left behind (nothing)
+const FLARESCENES = {
+    sunrear: { planet: { x: 0, y: -R(40) * 0.3, z: R(40) }, slot1: { type: 129, x: -R(24) * 0.3, y: R(24) * 0.2, z: -R(24) },
+        ships: [], view: 1, delta: 1, alpha: 0, beta: 0 },
+    sunleft: { planet: { x: 0, y: -R(40) * 0.3, z: R(40) }, slot1: { type: 129, x: -R(24), y: -R(24) * 0.25, z: R(24) * 0.35 },
+        ships: [], view: 2, delta: 1, alpha: 0, beta: 0 },
+    sunback: { planet: { x: 0, y: -R(40) * 0.3, z: R(40) }, slot1: { type: 129, x: -R(24) * 0.3, y: R(24) * 0.2, z: -R(24) },
+        ships: [], view: 0, delta: 1, alpha: 0, beta: 0 },
+};
 const which = (a.scene || Object.keys(SCENES).join(",")).split(",");
+for (const w of which) if (!SCENES[w] && FLARESCENES[w]) SCENES[w] = FLARESCENES[w];
+// --shots DIR: the screen as jsbeeb's video last completed it (bshot.mjs's
+// PNG), at each scene's first iterations (k0 ..) and once mid-window
+function shot(s) {
+    const fb = s._completeFb8, v = s._video, W = 1024, H = 625;
+    const left = v.leftBorder, top = v.topBorder, w = W - left - v.rightBorder, h = H - top - v.bottomBorder;
+    const crcTab = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+    const crc = buf => { let c = 0xffffffff; for (const b of buf) c = crcTab[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+    const chunk = (type, data) => { const t = Buffer.from(type), l = Buffer.alloc(4), c = Buffer.alloc(4); l.writeUInt32BE(data.length); c.writeUInt32BE(crc(Buffer.concat([t, data]))); return Buffer.concat([l, t, data, c]); };
+    const cols = w >> 1, rows = h >> 1, rgb = Buffer.alloc((cols * 3 + 1) * rows);
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        const o = ((top + 2 * y) * W + left + 2 * x) * 4, d = y * (cols * 3 + 1) + 1 + x * 3;
+        rgb[d] = fb[o]; rgb[d + 1] = fb[o + 1]; rgb[d + 2] = fb[o + 2];
+    }
+    const hd = Buffer.alloc(13); hd.writeUInt32BE(cols, 0); hd.writeUInt32BE(rows, 4); hd[8] = 8; hd[9] = 2;
+    return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", hd), chunk("IDAT", deflateSync(rgb)), chunk("IEND", Buffer.alloc(0))]);
+}
 
 const pilot = makePilot();
 let benching = false, cpu = null, ph = null;
@@ -188,6 +218,7 @@ opts.onIter = (i, s, res) => {
     const sc = SCENES[which[si]];
     k++;
     if (!posed) { used = pose(sc); posed = true; k = 0; return; }
+    if (a.shots && k <= 3) { mkdirSync(a.shots, { recursive: true }); writeFileSync(`${a.shots}/${which[si]}-k${k}.png`, shot(s)); }
     if (k === WARM) {
         if (a.prof) { pc_c = new Float64Array(18 * 65536); pc_n = new Float64Array(18 * 65536); lastIdx = -1; }
         snap = regions.map(([q, n]) => Array.from(ram.subarray(q, q + n)));
@@ -196,6 +227,7 @@ opts.onIter = (i, s, res) => {
     }
     if (snap) {
         times.push(res.iterTimes[res.iterTimes.length - 1]);
+        if (a.shots && times.length === M / 2) writeFileSync(`${a.shots}/${which[si]}.png`, shot(s));
         // --dump DIR: both buffers and the dashboard (&1000-&76FF) as they are
         // at three iterations of the scene's first window, to compare two
         // builds' pictures byte for byte

@@ -5,7 +5,7 @@
 \ From the demo port's lens flare (src/flare*.asm and docs/FLARE.md there),
 \ with the same recipe, arithmetic and pixels; its model is
 \ 2-build-files/flare.py, which also generates the tables below.
-\ When SUN has drawn the sun this frame, in the front view, with its centre on
+\ When SUN has drawn the sun this frame, in any view, with its centre on
 \ the screen (x 1..255, y 0..191), eight
 \ ghosts go over the frame after the lasers and before the text, sights and
 \ stars: at C + k D / 8 (C = (128, 96), D = sun - C), six dithered discs and
@@ -80,7 +80,7 @@ FLHMAX = 26             \ the ring round the sun only for a sun this small
 
 
 \ R_FLARE: the flare over this frame (from f_flt, when the sun's centre is on
-\ the screen in the front view; fl_dx, fl_dy, FL_BEH set)
+\ the screen, in any view; fl_dx, fl_dy, FL_BEH set)
 
 .R_FLARE
  LDA f_scr              \ this buffer's base, halved (fl_ch: + the column's
@@ -727,8 +727,9 @@ ASSERT HI(fl_htab) = HI(P% - 1)
 \ ******************************************************************************
 
 \ f_flt: F_FRAME's text step, after the flare (in place of JSR f_text2).
-\ Without the sun (F_SUON = 0) it costs a test. With it: when the view is the
-\ front one and the sun's centre is on the screen (x 1..255, y 0..191), the
+\ Without the sun (F_SUON = 0) it costs a test. With it: when the sun's
+\ centre is on the screen (x 1..255, y 0..191), in any view (F_SUX and F_SUY
+\ are SUN's projection for the view on show), the
 \ flare (R_FLARE) with fl_dx and fl_dy (the centre less (128, 96)), and
 \ FL_BEH bit 7 if the sun is smaller than the planet, so further: behind it
 \ (R_FLARE's probes then test the planet's disc).
@@ -736,9 +737,8 @@ ASSERT HI(fl_htab) = HI(P% - 1)
 .f_flt
  LDA F_SUON
  BEQ flt9
- LDA VIEW               \ the front view, and the sun's centre on the
- ORA F_SUX+1            \ screen: x 1..255, y 0..191
- ORA F_SUY+1
+ LDA F_SUX+1            \ the sun's centre on the screen: x 1..255,
+ ORA F_SUY+1            \ y 0..191
  BNE flt9
  LDA F_SUX
  BEQ flt9
